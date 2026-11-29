@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
 import { buildMomentCodesEmailHtml } from './moment-code-email-html';
+import type { DeliveryType } from './code-generator';
 
 /**
  * Creates and configures Nodemailer transporter for SMTP fallback
@@ -109,25 +110,10 @@ async function sendEmailViaApi(to: string, subject: string, html: string): Promi
  * unset/other          -> SMTP first, then API fallback
  */
 export async function sendEmail(to: string, subject: string, html: string): Promise<boolean> {
-  const provider = (process.env.EMAIL_PROVIDER || '').toLowerCase().trim();
-
-  if (provider === 'smtp') {
-    return sendEmailViaSMTP(to, subject, html);
-  }
-
-  if (provider === 'api') {
-    const viaApi = await sendEmailViaApi(to, subject, html);
-    if (viaApi) return true;
-    console.log("EmailService:: API failed, falling back to SMTP...");
-    return sendEmailViaSMTP(to, subject, html);
-  }
-
-  // Default: SMTP first for reliability with custom mailbox integrations.
-  const viaSmtp = await sendEmailViaSMTP(to, subject, html);
-  if (viaSmtp) return true;
-
-  console.log("SMTP:: Failed, falling back to EmailService API...");
-  return sendEmailViaApi(to, subject, html);
+  // Fulfilment is only sent from the configured UNIKMO mailbox. The former
+  // hard-coded third-party endpoint could report a delivery path that is not
+  // owned or monitored by UNIKMO, so it is intentionally not a fallback.
+  return sendEmailViaSMTP(to, subject, html);
 }
 
 /**
@@ -136,12 +122,15 @@ export async function sendEmail(to: string, subject: string, html: string): Prom
 export async function sendMomentCodesEmail(
   to: string,
   codes: string[],
-  orderId: string
+  orderId: string,
+  deliveryType?: DeliveryType
 ): Promise<void> {
-  const baseUrl = (process.env.BASE_URL || 'https://unikmo.com').replace(/\/$/, '');
-  const { html } = buildMomentCodesEmailHtml({ codes, orderId, baseUrl });
+  const baseUrl = (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : process.env.BASE_URL || 'https://unikmo.com').replace(/\/$/, '');
+  const { html } = buildMomentCodesEmailHtml({ codes, orderId, baseUrl, deliveryType });
 
-  const subject = 'Your UNIKMO Moment Keys Are Ready';
+  const subject = codes.length === 1 ? 'Your UNIKMO Moment Key' : 'Your UNIKMO Moment Keys';
 
   const success = await sendEmail(to, subject, html);
   
@@ -158,7 +147,9 @@ export async function sendUnlockNotificationEmail(params: {
   code: string;
   unlockedAt?: Date;
 }): Promise<void> {
-  const baseUrl = (process.env.BASE_URL || 'https://yourdomain.com').replace(/\/$/, '');
+  const baseUrl = (process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : process.env.BASE_URL || 'https://unikmo.com').replace(/\/$/, '');
   const unlockedAtText = (params.unlockedAt || new Date()).toLocaleString('en-US', {
     year: 'numeric',
     month: 'short',

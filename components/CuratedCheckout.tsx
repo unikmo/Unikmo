@@ -20,11 +20,22 @@ const EXPERIENCES: Array<{ key: PurchasableExperience; title: string; note: stri
 
 const EXTRA_PRICE = CURATED_PRODUCTS.EXTRA_KEEPSAKES.pricePerCard;
 const MAX_EXTRAS = 25;
+const SHIPPING_COUNTRIES = [
+  ['US', 'United States — $6.89'], ['GB', 'United Kingdom — $9.89'], ['CA', 'Canada — $9.89'],
+  ['AT', 'Austria — $5.89'], ['BE', 'Belgium — $5.89'], ['BG', 'Bulgaria — $5.89'], ['HR', 'Croatia — $5.89'],
+  ['CY', 'Cyprus — $5.89'], ['CZ', 'Czechia — $5.89'], ['DK', 'Denmark — $5.89'], ['EE', 'Estonia — $5.89'],
+  ['FI', 'Finland — $5.89'], ['FR', 'France — $5.89'], ['DE', 'Germany — $5.89'], ['GR', 'Greece — $5.89'],
+  ['HU', 'Hungary — $5.89'], ['IE', 'Ireland — $5.89'], ['IT', 'Italy — $5.89'], ['LV', 'Latvia — $5.89'],
+  ['LT', 'Lithuania — $5.89'], ['LU', 'Luxembourg — $5.89'], ['MT', 'Malta — $5.89'], ['NL', 'Netherlands — $5.89'],
+  ['PL', 'Poland — $5.89'], ['PT', 'Portugal — $5.89'], ['RO', 'Romania — $5.89'], ['SK', 'Slovakia — $5.89'],
+  ['SI', 'Slovenia — $5.89'], ['ES', 'Spain — $5.89'], ['SE', 'Sweden — $5.89'],
+] as const;
 
 export default function CuratedCheckout() {
   const [experience, setExperience] = useState<PurchasableExperience>('KEEP_IT');
   const [delivery, setDelivery] = useState<CuratedDeliveryKey>('physical');
   const [extras, setExtras] = useState(0);
+  const [shippingCountry, setShippingCountry] = useState('US');
   const [redirecting, setRedirecting] = useState(false);
   const [error, setError] = useState('');
 
@@ -43,6 +54,7 @@ export default function CuratedCheckout() {
           deliveryType: delivery,
           quantity: 1,
           extraKeepsakes: extras,
+          ...(delivery === 'physical' ? { shippingCountry } : {}),
         }),
       });
       const data = await response.json();
@@ -104,7 +116,7 @@ export default function CuratedCheckout() {
               <button
                 key={option}
                 type="button"
-                onClick={() => setDelivery(option)}
+                onClick={() => { setDelivery(option); if (option === 'digital') setExtras(0); }}
                 aria-pressed={active}
                 className={`min-h-[46px] rounded-[12px] border px-4 text-[12px] font-medium transition ${
                   active
@@ -117,6 +129,7 @@ export default function CuratedCheckout() {
             );
           })}
         </div>
+        {delivery === 'physical' ? <label className="mt-4 block text-[12px] text-[#22323A]/65">Ship to<select value={shippingCountry} onChange={(event) => setShippingCountry(event.target.value)} className="mt-1.5 block min-h-[44px] w-full rounded-[12px] border border-[#22323A]/[0.14] bg-[#FCF9F4] px-3 text-sm text-[#22323A]">{SHIPPING_COUNTRIES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></label> : <p className="mt-4 text-[12px] text-[#22323A]/60">Digital delivery is free worldwide.</p>}
       </fieldset>
 
       <fieldset className="mt-7 border-t border-[#22323A]/[0.08] pt-6">
@@ -142,7 +155,7 @@ export default function CuratedCheckout() {
               type="button"
               onClick={() => setExtras((n) => Math.min(MAX_EXTRAS, n + 1))}
               className="flex h-11 w-11 items-center justify-center text-[18px] text-[#22323A]/70 transition hover:text-[#B38846] disabled:opacity-40"
-              disabled={extras === MAX_EXTRAS}
+              disabled={extras === MAX_EXTRAS || delivery === 'digital'}
               aria-label="Add one extra card"
             >
               +
@@ -164,6 +177,7 @@ export default function CuratedCheckout() {
             {CURATED_PRODUCTS[experience].label} · {delivery === 'physical' ? 'Physical' : 'Digital'}
             {extras > 0 ? ` · ${extras} extra card${extras === 1 ? '' : 's'}` : ''}
           </p>
+          {delivery === 'physical' ? <p className="mt-1 text-[12px] text-[#22323A]/50">Shipping is added securely at checkout.</p> : null}
         </div>
         <button
           type="button"

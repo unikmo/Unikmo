@@ -19,6 +19,17 @@ type Product = {
 
 type ProductsResponse = { products?: Product[] };
 
+const SHIPPING_COUNTRIES = [
+  ['US', 'United States — $6.89'], ['GB', 'United Kingdom — $9.89'], ['CA', 'Canada — $9.89'],
+  ['AT', 'Austria — $5.89'], ['BE', 'Belgium — $5.89'], ['BG', 'Bulgaria — $5.89'], ['HR', 'Croatia — $5.89'],
+  ['CY', 'Cyprus — $5.89'], ['CZ', 'Czechia — $5.89'], ['DK', 'Denmark — $5.89'], ['EE', 'Estonia — $5.89'],
+  ['FI', 'Finland — $5.89'], ['FR', 'France — $5.89'], ['DE', 'Germany — $5.89'], ['GR', 'Greece — $5.89'],
+  ['HU', 'Hungary — $5.89'], ['IE', 'Ireland — $5.89'], ['IT', 'Italy — $5.89'], ['LV', 'Latvia — $5.89'],
+  ['LT', 'Lithuania — $5.89'], ['LU', 'Luxembourg — $5.89'], ['MT', 'Malta — $5.89'], ['NL', 'Netherlands — $5.89'],
+  ['PL', 'Poland — $5.89'], ['PT', 'Portugal — $5.89'], ['RO', 'Romania — $5.89'], ['SK', 'Slovakia — $5.89'],
+  ['SI', 'Slovenia — $5.89'], ['ES', 'Spain — $5.89'], ['SE', 'Sweden — $5.89'],
+] as const;
+
 const slides = [
   { image: '/story/matt-writes.png', caption: 'A thought becomes something worth keeping.', position: 'object-[50%_25%]' },
   { image: '/story/matt-seals.png', caption: 'Made personal before it ever reaches their hands.', position: 'object-[50%_25%]' },
@@ -174,6 +185,8 @@ export default function TestPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [startingCheckout, setStartingCheckout] = useState<string | null>(null);
   const [checkoutError, setCheckoutError] = useState('');
+  const [deliveryType, setDeliveryType] = useState<'digital' | 'physical'>('physical');
+  const [shippingCountry, setShippingCountry] = useState('US');
   const [activeOccasion, setActiveOccasion] = useState(0);
 
   useEffect(() => {
@@ -208,7 +221,12 @@ export default function TestPage() {
       const response = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productKey: product.productKey, deliveryType: 'physical', quantity: 1 }),
+        body: JSON.stringify({
+          productKey: product.productKey,
+          deliveryType,
+          quantity: 1,
+          ...(deliveryType === 'physical' ? { shippingCountry } : {}),
+        }),
       });
       const data = await response.json();
       if (!response.ok || !data.checkoutUrl) throw new Error(data.error || 'Checkout is unavailable');
@@ -276,6 +294,14 @@ export default function TestPage() {
         <section id="shop" className="bg-[#F8F2EB] px-5 py-16 sm:px-8 lg:py-20">
           <div className="mx-auto max-w-[1240px]">
             <div className="text-center"><p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#B38846]">Choose your card</p><h2 className="mt-3 font-serif text-[31px] sm:text-[40px]">Pick the way you want to give it.</h2><p className="mx-auto mt-3 max-w-[610px] text-[13px] leading-relaxed text-[#22323A]/60 sm:text-[14px]">Same UNIKMO experience. Choose how many separate cards — and private memories — you want to give.</p></div>
+            <div className="mx-auto mt-7 max-w-xl rounded-2xl border border-[#22323A]/[0.09] bg-white/55 p-4 text-left sm:p-5">
+              <p className="text-center text-[12px] font-semibold uppercase tracking-[0.18em] text-[#B38846]">Delivery</p>
+              <div className="mt-3 grid grid-cols-2 gap-3">
+                {(['physical', 'digital'] as const).map((type) => <button key={type} type="button" onClick={() => { setDeliveryType(type); setCheckoutError(''); }} aria-pressed={deliveryType === type} className={`min-h-[48px] rounded-lg border px-3 text-[12px] font-medium transition ${deliveryType === type ? 'border-[#22323A] bg-[#22323A] text-white' : 'border-[#22323A]/15 bg-[#FCF9F4] text-[#22323A]/70'}`}>{type === 'physical' ? 'Physical card' : 'Digital delivery'}</button>)}
+              </div>
+              {deliveryType === 'physical' ? <label className="mt-4 block text-[12px] text-[#22323A]/72">Ship to<select value={shippingCountry} onChange={(event) => setShippingCountry(event.target.value)} className="mt-1.5 block min-h-[44px] w-full rounded-lg border border-[#22323A]/15 bg-white px-3 text-sm text-[#22323A]">{SHIPPING_COUNTRIES.map(([code, name]) => <option key={code} value={code}>{name}</option>)}</select></label> : <p className="mt-4 text-center text-[12px] text-[#22323A]/60">Digital delivery is free worldwide. Your Moment Key arrives by email after payment.</p>}
+              {deliveryType === 'physical' ? <p className="mt-3 text-center text-[12px] text-[#22323A]/60">Physical delivery is currently available only in the EU, US, UK, and Canada.</p> : null}
+            </div>
             {checkoutError ? <p role="alert" className="mt-6 text-center text-sm text-red-700">{checkoutError}</p> : null}
             <div className="mt-10 grid gap-6 md:grid-cols-3">{(orderedProducts.length ? orderedProducts : fallbackProducts).map((product) => {
               const details = getProductDetails(product.title);
