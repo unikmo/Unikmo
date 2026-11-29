@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { getCommerceProduct } from '@/lib/commerce-products';
 import { getStripe } from '@/lib/stripe';
 import type { DeliveryType } from '@/lib/code-generator';
+import { normalizeShippingCountry, shippingRateFor } from '@/lib/shipping';
 
 export const runtime = 'nodejs';
 
@@ -19,6 +20,13 @@ export async function POST(request: NextRequest) {
     if (!product || !product.allowedDeliveryTypes.includes(deliveryType)) {
       return NextResponse.json({ error: 'Invalid product or delivery type' }, { status: 400 });
     }
+    if (extraKeepsakes > 0 && deliveryType === 'digital') {
+      return NextResponse.json({ error: 'Extra physical cards require physical delivery.' }, { status: 400 });
+    }
+    const shippingCountry = deliveryType === 'digital' ? null : normalizeShippingCountry(body.shippingCountry);
+    if (deliveryType !== 'digital' && !shippingCountry) {
+      return NextResponse.json({ error: 'Physical delivery is available only in the EU, US, UK, and Canada. Select a delivery country.' }, { status: 400 });
+    }
 
     const previewOrigin = process.env.VERCEL_ENV === 'preview' && process.env.VERCEL_URL
       ? `https://${process.env.VERCEL_URL}`
@@ -31,7 +39,10 @@ export async function POST(request: NextRequest) {
       customer_creation: 'always',
       customer_email: typeof body.email === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email) ? body.email.toLowerCase() : undefined,
       billing_address_collection: 'auto',
-      shipping_address_collection: deliveryType === 'digital' ? undefined : { allowed_countries: ['US', 'CA', 'GB', 'DE', 'FR', 'NL', 'BE', 'AT', 'CH'] },
+      // The selected country is the only permitted checkout destination, which
+      // binds the displayed shipping charge to the final address.
+      shipping_address_collection: shippingCountry ? { allowed_countries: [shippingCountry] } : undefined,
+      shipping_options: shippingCountry ? [shippingRateFor(shippingCountry)] : undefined,
       allow_promotion_codes: true,
       line_items: [{
         quantity,
@@ -54,6 +65,7 @@ export async function POST(request: NextRequest) {
         deliveryType,
         purchaseQuantity: String(quantity),
         extraKeepsakes: String(extraKeepsakes),
+        ...(shippingCountry ? { shippingCountry } : {}),
       },
       success_url: `${origin}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/#shop`,
