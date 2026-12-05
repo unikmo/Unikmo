@@ -164,7 +164,7 @@ export async function POST(request: NextRequest) {
           error: 'Database unavailable',
           code: 'db_connection',
           message:
-            'Could not reach MongoDB from this server. On Atlas: Network Access → add 0.0.0.0/0 (or Vercel’s ranges). Confirm MONGODB_URI in Vercel matches your cluster.',
+            'Could not reach MongoDB from this server. On Atlas: Network Access → add 0.0.0.0/0 (or the HostEurope server IP). Confirm MONGODB_URI in the cPanel app environment matches your cluster.',
         },
         { status: 503 }
       );
