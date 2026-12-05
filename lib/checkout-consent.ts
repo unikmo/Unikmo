@@ -2,7 +2,7 @@
  * Stripe Checkout terms consent (Sophie review, T3).
  * Stripe rejects `consent_collection.terms_of_service` unless a Terms URL is set in
  * Dashboard > Settings > Public details. To avoid breaking checkout before that is done,
- * the box is only requested when STRIPE_TERMS_CONSENT=on is set in Vercel.
+ * the box is only requested when STRIPE_TERMS_CONSENT=on is set in the app environment.
  */
 export function termsConsent() {
   if (process.env.STRIPE_TERMS_CONSENT !== 'on') return {};

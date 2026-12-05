@@ -5,7 +5,7 @@ function getMongoUri(): string {
   const uri = process.env.MONGODB_URI?.trim();
   if (!uri) {
     throw new Error(
-      'MONGODB_URI is not set. Add it in Vercel Project → Settings → Environment Variables (and Atlas → Network Access must allow Vercel).'
+      'MONGODB_URI is not set. Set it in the cPanel Node.js app environment variables (and Atlas → Network Access must allow the HostEurope server IP).'
     );
   }
   return uri;

@@ -1,0 +1,48 @@
+name: Deploy Unikmo to HostEurope (FTPS)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-unikmo
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - name: Assemble standalone bundle
+        run: |
+          mkdir -p dist-app/.next
+          cp -r .next/standalone/. dist-app/
+          cp -r .next/static dist-app/.next/static
+          cp -r public dist-app/public
+          # cPanel Node.js app entry (Passenger looks for app.js)
+          echo "process.env.PORT = process.env.PORT || 3000; require('./server.js');" > dist-app/app.js
+          mkdir -p dist-app/tmp && touch dist-app/tmp/restart.txt
+      - name: Upload via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./dist-app/
+          # Application root of the cPanel Node.js app, outside the document root.
+          server-dir: ./unikmo-app/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .env*
