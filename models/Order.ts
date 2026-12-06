@@ -20,8 +20,11 @@ export interface IOrder extends Document {
   paymentStatus: 'paid';
   source: 'webhook' | 'admin' | 'stripe';
   paymentProvider: 'stripe' | 'manual';
+  shippingCountry?: string;
   tags: string[];
   lineItems: ILineItem[];
+  fulfillmentEmailStatus?: 'pending' | 'sending' | 'sent';
+  fulfillmentEmailLeaseAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 }
@@ -92,10 +95,13 @@ const OrderSchema: Schema = new Schema(
       required: true,
       index: true,
     },
+    shippingCountry: { type: String, uppercase: true, trim: true },
     tags: {
       type: [String],
       default: [],
     },
+    fulfillmentEmailStatus: { type: String, enum: ['pending', 'sending', 'sent'], default: 'pending' },
+    fulfillmentEmailLeaseAt: { type: Date },
     lineItems: [
       {
         productId: String,
