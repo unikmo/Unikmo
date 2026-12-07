@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 
@@ -135,7 +137,7 @@ function Header() {
           <a href="#how" className="hover:text-[#B38846]">How it works</a>
           <a href="#occasions" className="hover:text-[#B38846]">Occasions</a>
           <a href="#stories" className="hover:text-[#B38846]">Stories</a>
-          <a href="/faq" className="hover:text-[#B38846]">FAQ</a>
+          <Link href="/faq" className="hover:text-[#B38846]">FAQ</Link>
         </nav>
         <a href="#shop" className="ml-auto rounded-lg bg-[#B38846] px-5 py-3 text-[12px] font-medium text-white shadow-[0_9px_25px_rgba(179,136,70,.22)] transition hover:bg-[#9D773D] md:ml-8">
           Choose Your Card
@@ -446,10 +448,10 @@ function Footer() {
         <div className="text-[12px] leading-7 text-[#22323A]/58">
           <a href="#shop" className="block hover:text-[#B38846]">Choose your card</a>
           <a href="#how" className="block hover:text-[#B38846]">How it works</a>
-          <a href="/faq" className="block hover:text-[#B38846]">FAQ</a>
+          <Link href="/faq" className="block hover:text-[#B38846]">FAQ</Link>
         </div>
         <div className="text-[12px] leading-7 text-[#22323A]/58 sm:text-right">
-          <a href="/" className="block hover:text-[#B38846]">Current site</a>
+          <Link href="/" className="block hover:text-[#B38846]">Current site</Link>
           <p>Preview implementation — no production mutation.</p>
         </div>
       </div>

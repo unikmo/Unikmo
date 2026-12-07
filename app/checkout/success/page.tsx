@@ -26,8 +26,9 @@ async function verifyPaidSession(sessionId: string | undefined): Promise<PaidOrd
   }
 }
 
-export default async function CheckoutSuccessPage({ searchParams }: { searchParams: { session_id?: string } }) {
-  const order = await verifyPaidSession(searchParams?.session_id);
+export default async function CheckoutSuccessPage({ searchParams }: { searchParams: Promise<{ session_id?: string | string[] }> }) {
+  const { session_id } = await searchParams;
+  const order = await verifyPaidSession(typeof session_id === "string" ? session_id : undefined);
   if (!order) redirect('/');
 
   return (
