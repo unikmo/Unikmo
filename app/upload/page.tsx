@@ -15,6 +15,12 @@ import {
   MAX_VIDEO_UPLOAD_LABEL,
 } from '@/lib/media-upload-limits';
 import { uploadFileViaPresignedPut } from '@/lib/s3-browser-upload';
+import {
+  isCompleteMomentKey,
+  MOMENT_KEY_FORMAT_MESSAGE,
+  MOMENT_KEY_PLACEHOLDER,
+  normalizeMomentKey,
+} from '@/lib/code-generator';
 
 interface MediaItem {
   type: 'image' | 'video' | 'audio' | 'text';
@@ -105,11 +111,12 @@ function UploadPageContent() {
   }, [isValid, code]);
 
   const loadMedia = async () => {
-    if (!code || code.length < 10) return;
+    const normalized = normalizeMomentKey(code);
+    if (!isCompleteMomentKey(normalized)) return;
 
     setLoadingMedia(true);
     try {
-      const response = await fetch(`/api/media/list?code=${encodeURIComponent(code.toUpperCase())}`);
+      const response = await fetch(`/api/media/list?code=${encodeURIComponent(normalized)}`);
       const data = await parseResponseSafely(response);
 
       setMedia(response.ok && Array.isArray(data.media) ? data.media : []);
@@ -122,8 +129,17 @@ function UploadPageContent() {
   };
 
   const validateCode = async (codeToValidate: string) => {
-    if (!codeToValidate || codeToValidate.length < 10) {
-      setIsValid(null);
+    const normalized = normalizeMomentKey(codeToValidate);
+    if (!isCompleteMomentKey(normalized)) {
+      const stillTypingLegacy = normalized.startsWith('UNIKMO') && normalized.length < 20;
+      const stillTypingNew = !normalized.startsWith('UNIKMO') && normalized.length < 9;
+      if (!normalized || stillTypingLegacy || stillTypingNew) {
+        setIsValid(null);
+        setError(null);
+      } else {
+        setIsValid(false);
+        setError(MOMENT_KEY_FORMAT_MESSAGE);
+      }
       return;
     }
 
@@ -131,14 +147,14 @@ function UploadPageContent() {
     setError(null);
 
     try {
-      const response = await fetch(`/api/media/validate-code?code=${encodeURIComponent(codeToValidate.toUpperCase())}`);
+      const response = await fetch(`/api/media/validate-code?code=${encodeURIComponent(normalized)}`);
       const data = await parseResponseSafely(response);
 
       if (data.valid) {
         setIsValid(true);
       } else {
         setIsValid(false);
-        setError(data.error || 'Invalid code');
+        setError(data.message || data.error || 'Invalid code');
       }
     } catch (err: any) {
       setIsValid(false);
@@ -284,7 +300,7 @@ function UploadPageContent() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          code: code.toUpperCase(),
+          code: normalizeMomentKey(code),
           fileName: file.name,
           contentType,
           fileSize: file.size,
@@ -355,7 +371,7 @@ function UploadPageContent() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          code: code.toUpperCase(),
+          code: normalizeMomentKey(code),
           mediaType,
           objectKey,
         }),
@@ -450,7 +466,7 @@ function UploadPageContent() {
     setDeletingMediaUrl(mediaUrl);
     try {
       const payload = {
-        code: code.toUpperCase(),
+        code: normalizeMomentKey(code),
         mediaUrl,
       };
 
@@ -516,27 +532,26 @@ function UploadPageContent() {
         emoji={momentModal.emoji}
         confirmLabel={momentModal.confirmLabel}
       />
-      <header className="bg-[#FCF9F4] border-b border-[#22323A]/[0.07]">
-        <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center px-5 sm:px-8 lg:px-12">
-          <a href="/" className="shrink-0 inline-flex items-center" aria-label="UNIKMO home">
+      <header className="sticky top-0 z-40 border-b border-[#22323A]/[0.06] bg-[#FCF9F4]/95 backdrop-blur-xl">
+        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center px-5 sm:px-8 lg:px-12">
+          <a href="/" className="inline-flex shrink-0 items-center" aria-label="UNIKMO home">
             <Image
-              src="/unikmo-logo-header.png"
-              alt="UNIKMO — The Key to Your Memory"
+              src="/unikmo-logo.svg"
+              alt="UNIKMO"
               width={729}
               height={220}
               priority
-              className="h-8 sm:h-9 lg:h-10 w-auto"
+              className="h-8 w-auto sm:h-9"
             />
           </a>
         </div>
       </header>
-      <div className="p-6 sm:p-8">
-      <div className="max-w-6xl mx-auto">
+      <main className="mx-auto w-full max-w-xl px-5 py-10 sm:px-6 sm:py-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="rounded-2xl p-6 sm:p-8 border border-[#22323A]/10 bg-white shadow-sm"
+          className="rounded-[24px] border border-[#22323A]/10 bg-white p-6 shadow-[0_18px_50px_rgba(34,50,58,0.06)] sm:p-8"
         >
           <div className="mb-5 text-[#B38846]" aria-hidden>
             <svg viewBox="0 0 32 52" className="h-9 w-6" fill="none" stroke="currentColor" strokeWidth="1.6">
@@ -551,13 +566,16 @@ function UploadPageContent() {
 
           {/* Code Input */}
           <div className="mb-8">
-            <label className="block text-sm font-medium text-[#22323A] mb-2">Moment Code</label>
+            <label htmlFor="moment-key" className="block text-sm font-medium text-[#22323A] mb-2">Moment Key</label>
             <input
+              id="moment-key"
               type="text"
               value={code}
               onChange={(e) => setCode(e.target.value.toUpperCase())}
-              placeholder="UNIKMO-XXXX-XXXX-XXX"
-              className="w-full px-4 py-3 bg-white border border-[#D3C7BB] rounded-xl text-[#22323A] placeholder-[#22323A]/35 focus:outline-none focus:ring-2 focus:ring-[#22323A]/20 focus:border-transparent"
+              placeholder={MOMENT_KEY_PLACEHOLDER}
+              autoComplete="off"
+              spellCheck={false}
+              className="w-full px-4 py-3 bg-[#FCF9F4] border border-[#D3C7BB] rounded-xl font-mono tracking-wide text-[#22323A] placeholder-[#22323A]/35 focus:outline-none focus:ring-2 focus:ring-[#B38846]/40 focus:border-[#B38846]"
             />
             {isValidating && (
               <p className="mt-2 text-sm text-[#22323A]/55">Validating...</p>
@@ -728,7 +746,7 @@ function UploadPageContent() {
                   </motion.div>
 
                   <h3 className="text-lg font-semibold text-[#22323A] mb-4">Uploaded Media ({media.length})</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 gap-4">
                     {media.map((item, index) => (
                       <motion.div
                         key={`${item.url}-${index}`}
@@ -816,8 +834,7 @@ function UploadPageContent() {
             </motion.div>
           )}
         </motion.div>
-      </div>
-      </div>
+      </main>
     </div>
   );
 }

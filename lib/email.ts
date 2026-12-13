@@ -1,5 +1,6 @@
 import nodemailer from 'nodemailer';
-import { buildMomentCodesEmailHtml } from './moment-code-email-html';
+import type { DeliveryType } from './code-generator';
+import { buildMomentCodesEmailHtml, MOMENT_CODES_EMAIL_SUBJECT } from './moment-code-email-html';
 
 /**
  * Creates and configures Nodemailer transporter for SMTP fallback
@@ -31,7 +32,7 @@ function createEmailTransporter() {
 /**
  * Sends email using SMTP (fallback method)
  */
-async function sendEmailViaSMTP(to: string, subject: string, html: string): Promise<boolean> {
+async function sendEmailViaSMTP(to: string, subject: string, html: string, text?: string): Promise<boolean> {
   try {
     console.log("SMTP:: Attempting to send email via SMTP to:", to);
     const transporter = createEmailTransporter();
@@ -42,6 +43,7 @@ async function sendEmailViaSMTP(to: string, subject: string, html: string): Prom
       to,
       subject,
       html,
+      ...(text ? { text } : {}),
     };
 
     await transporter.sendMail(mailOptions);
@@ -56,7 +58,7 @@ async function sendEmailViaSMTP(to: string, subject: string, html: string): Prom
 /**
  * Sends email using the external email service API.
  */
-async function sendEmailViaApi(to: string, subject: string, html: string): Promise<boolean> {
+async function sendEmailViaApi(to: string, subject: string, html: string, text?: string): Promise<boolean> {
   try {
     console.log("EmailService:: Attempting to send email to:", to);
     console.log("EmailService:: Subject:", subject);
@@ -70,6 +72,7 @@ async function sendEmailViaApi(to: string, subject: string, html: string): Promi
         email: to,
         subject,
         html,
+        ...(text ? { text } : {}),
       })
     });
 
@@ -108,26 +111,26 @@ async function sendEmailViaApi(to: string, subject: string, html: string): Promi
  * EMAIL_PROVIDER=api   -> API first, then SMTP fallback
  * unset/other          -> SMTP first, then API fallback
  */
-export async function sendEmail(to: string, subject: string, html: string): Promise<boolean> {
+export async function sendEmail(to: string, subject: string, html: string, text?: string): Promise<boolean> {
   const provider = (process.env.EMAIL_PROVIDER || '').toLowerCase().trim();
 
   if (provider === 'smtp') {
-    return sendEmailViaSMTP(to, subject, html);
+    return sendEmailViaSMTP(to, subject, html, text);
   }
 
   if (provider === 'api') {
-    const viaApi = await sendEmailViaApi(to, subject, html);
+    const viaApi = await sendEmailViaApi(to, subject, html, text);
     if (viaApi) return true;
     console.log("EmailService:: API failed, falling back to SMTP...");
-    return sendEmailViaSMTP(to, subject, html);
+    return sendEmailViaSMTP(to, subject, html, text);
   }
 
   // Default: SMTP first for reliability with custom mailbox integrations.
-  const viaSmtp = await sendEmailViaSMTP(to, subject, html);
+  const viaSmtp = await sendEmailViaSMTP(to, subject, html, text);
   if (viaSmtp) return true;
 
   console.log("SMTP:: Failed, falling back to EmailService API...");
-  return sendEmailViaApi(to, subject, html);
+  return sendEmailViaApi(to, subject, html, text);
 }
 
 /**
@@ -136,14 +139,13 @@ export async function sendEmail(to: string, subject: string, html: string): Prom
 export async function sendMomentCodesEmail(
   to: string,
   codes: string[],
-  orderId: string
+  orderId: string,
+  deliveryType?: DeliveryType
 ): Promise<void> {
   const baseUrl = (process.env.BASE_URL || 'https://unikmo.com').replace(/\/$/, '');
-  const { html } = buildMomentCodesEmailHtml({ codes, orderId, baseUrl });
+  const { html, text } = buildMomentCodesEmailHtml({ codes, orderId, baseUrl, deliveryType });
 
-  const subject = 'Your UNIKMO Moment Keys Are Ready';
-
-  const success = await sendEmail(to, subject, html);
+  const success = await sendEmail(to, MOMENT_CODES_EMAIL_SUBJECT, html, text);
   
   if (!success) {
     throw new Error('Failed to send email');

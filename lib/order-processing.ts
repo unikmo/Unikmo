@@ -36,6 +36,15 @@ function normalizeId(id: string | number | undefined): string {
   return id != null ? String(id) : '';
 }
 
+/** One email covers the whole order. Physical or mixed orders mention the cards in transit. */
+function emailDeliveryType(items: CodesToGenerateItem[]): DeliveryType {
+  const types = [...new Set(items.map((item) => item.deliveryType))];
+  if (types.length === 0) return 'digital';
+  if (types.length === 1) return types[0];
+  if (types.includes('physical') || types.includes('split')) return 'split';
+  return 'digital';
+}
+
 /**
  * Persists a paid order and issues the purchased Moment Codes.
  */
@@ -113,7 +122,12 @@ export async function processPaidOrderAndGenerateCodes(input: ProcessOrderInput)
 
   if (generatedCodes.length > 0) {
     try {
-      await sendMomentCodesEmail(normalizedEmail, generatedCodes, input.orderNumber);
+      await sendMomentCodesEmail(
+        normalizedEmail,
+        generatedCodes,
+        input.orderNumber,
+        emailDeliveryType(input.codesToGenerate),
+      );
     } catch (emailError) {
       console.error('Failed to send email:', emailError);
     }

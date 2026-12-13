@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import MomentCode from '@/models/MomentCode';
 import { isRetailKeyEligible } from '@/lib/retail-key-eligibility';
+import { normalizeMomentKey } from '@/lib/code-generator';
 import { buildPublicUrlForKey, deleteS3Object, getS3Config } from '@/lib/s3';
 
 export const runtime = 'nodejs';
@@ -16,7 +17,7 @@ export async function POST(request: NextRequest) {
     }
 
     const { code, mediaType, objectKey } = await request.json();
-    const normalizedCode = String(code || '').toUpperCase().trim();
+    const normalizedCode = normalizeMomentKey(String(code || ''));
     const key = String(objectKey || '').trim();
 
     if (!normalizedCode || !mediaType || !key) {

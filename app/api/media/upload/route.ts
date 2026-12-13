@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import MomentCode from '@/models/MomentCode';
 import { isRetailKeyEligible } from '@/lib/retail-key-eligibility';
+import { normalizeMomentKey } from '@/lib/code-generator';
 import {
   buildMomentObjectKey,
   buildPublicUrlForKey,
@@ -34,7 +35,7 @@ export async function POST(request: NextRequest) {
     }
 
     const formData = await request.formData();
-    const code = formData.get('code')?.toString()?.toUpperCase().trim();
+    const code = normalizeMomentKey(formData.get('code')?.toString() || '');
     const file = formData.get('file') as File | null;
 
     if (!code) {

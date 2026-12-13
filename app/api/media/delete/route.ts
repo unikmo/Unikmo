@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import MomentCode from '@/models/MomentCode';
 import { isRetailKeyEligible } from '@/lib/retail-key-eligibility';
+import { normalizeMomentKey } from '@/lib/code-generator';
 import { deleteS3Object, extractS3ObjectKeyFromMediaUrl, getS3Config } from '@/lib/s3';
 
 async function handleDelete(request: NextRequest) {
@@ -17,7 +18,7 @@ async function handleDelete(request: NextRequest) {
 
     await connectDB();
 
-    const momentCode = await MomentCode.findOne({ code: code.toUpperCase().trim() });
+    const momentCode = await MomentCode.findOne({ code: normalizeMomentKey(String(code)) });
 
     if (!momentCode) {
       return NextResponse.json({ error: 'Invalid code' }, { status: 404 });

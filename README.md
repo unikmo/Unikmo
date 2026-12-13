@@ -110,16 +110,9 @@ The application will be available at `http://localhost:3000`
 
 ### Moment Code Format
 
-Codes are generated in the format: `UNIKMO-XXXX-[Q][D]XX-XXX`
+New Moment Keys are generated as `XXXX-XXXX` (two groups of four characters, for example `VRFJ-VRUM`).
 
-- `UNIKMO` - Fixed prefix
-- `XXXX` - 4 random alphanumeric characters
-- `Q` - Quantity (1, 4, or 7)
-- `D` - Delivery type (D=digital, P=physical, S=split)
-- `XX` - 2 random alphanumeric characters
-- `XXX` - 3 random alphanumeric characters
-
-Example: `UNIKMO-A7FQ-1D23-XYZ` = 1 Digital
+Older keys in the form `UNIKMO-XXXX-XXXX-XXX` still unlock and can still be personalized. Quantity and delivery for new keys are stored with the order, not inside the key.
 
 ### Stripe Integration
 
