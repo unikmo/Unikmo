@@ -9,6 +9,7 @@ const NAV = [
   { href: '/admin/buyers', label: 'Buyers', icon: BuyersIcon },
   { href: '/admin/orders', label: 'Orders', icon: OrdersIcon },
   { href: '/admin/codes', label: 'Codes', icon: CodesIcon },
+  { href: '/admin/hotel-cards', label: 'Hotel cards', icon: HotelIcon },
   { href: '/admin/retail-packs', label: 'Retail packs', icon: CodesIcon },
   { href: '/admin/storage', label: 'Storage', icon: StorageIcon },
   { href: '/admin/template-viewer', label: 'Templates', icon: TemplatesIcon },
@@ -20,6 +21,7 @@ const TITLES: Record<string, string> = {
   '/admin/buyers': 'Buyers',
   '/admin/orders': 'Orders',
   '/admin/codes': 'Codes',
+  '/admin/hotel-cards': 'Hotel cards',
   '/admin/retail-packs': 'Retail packs',
   '/admin/storage': 'Storage',
   '/admin/template-viewer': 'Templates',
@@ -54,6 +56,14 @@ function OrdersIcon({ className }: { className?: string }) {
   return (
     <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 7h18M6 7V5a2 2 0 012-2h8a2 2 0 012 2v2m-1 4H7m-2 4h14a2 2 0 002-2V9H3v4a2 2 0 002 2z" />
+    </svg>
+  );
+}
+
+function HotelIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 21h18M6 21V5a1 1 0 011-1h6a1 1 0 011 1v16M9 8h.01M9 12h.01M9 16h.01M14 21V9h4a1 1 0 011 1v11" />
     </svg>
   );
 }
