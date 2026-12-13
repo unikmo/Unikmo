@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { verifyToken } from './lib/auth';
+import { publicRedirectUrl } from './lib/public-origin';
 
 // Ensure middleware has access to environment variables
 // Middleware runs on Edge runtime, so we need to ensure JWT_SECRET is available
@@ -27,7 +28,7 @@ export async function middleware(request: NextRequest) {
         const payload = await verifyToken(token);
         if (payload && payload.roles && payload.roles.includes('admin')) {
           console.log('[Middleware] Already logged in, redirecting to dashboard');
-          return NextResponse.redirect(new URL('/admin/dashboard', request.url));
+          return NextResponse.redirect(publicRedirectUrl(request, '/admin/dashboard'));
         }
       }
       return NextResponse.next();
@@ -36,7 +37,7 @@ export async function middleware(request: NextRequest) {
     // For all other admin routes, require authentication
     if (!token) {
       console.log('[Middleware] No token found, redirecting to login');
-      return NextResponse.redirect(new URL('/admin/login', request.url));
+      return NextResponse.redirect(publicRedirectUrl(request, '/admin/login'));
     }
 
     // Verify token
@@ -44,7 +45,7 @@ export async function middleware(request: NextRequest) {
     if (!payload) {
       console.log('[Middleware] Token verification failed, redirecting to login');
       // Invalid token, clear cookie and redirect
-      const response = NextResponse.redirect(new URL('/admin/login', request.url));
+      const response = NextResponse.redirect(publicRedirectUrl(request, '/admin/login'));
       response.cookies.delete('admin-token');
       return response;
     }
@@ -52,7 +53,7 @@ export async function middleware(request: NextRequest) {
     // Check if user has admin role
     if (!payload.roles || !payload.roles.includes('admin')) {
       console.log('[Middleware] User does not have admin role, redirecting to login');
-      const response = NextResponse.redirect(new URL('/admin/login', request.url));
+      const response = NextResponse.redirect(publicRedirectUrl(request, '/admin/login'));
       response.cookies.delete('admin-token');
       return response;
     }
