@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import MomentCode from '@/models/MomentCode';
 import { isRetailKeyEligible } from '@/lib/retail-key-eligibility';
+import { normalizeMomentKey } from '@/lib/code-generator';
 import {
   buildMomentObjectKey,
   buildPublicUrlForKey,
@@ -39,7 +40,7 @@ export async function POST(request: NextRequest) {
     }
 
     const body = await request.json();
-    const normalizedCode = String(body.code || '').toUpperCase().trim();
+    const normalizedCode = normalizeMomentKey(String(body.code || ''));
     const fileName = String(body.fileName || 'upload');
     const contentType = String(body.contentType || 'application/octet-stream').trim();
     const fileSize = Number(body.fileSize);

@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import toast from 'react-hot-toast';
 import {
@@ -16,6 +17,12 @@ import {
   MAX_VIDEO_UPLOAD_LABEL,
 } from '@/lib/media-upload-limits';
 import { uploadFileViaPresignedPut } from '@/lib/s3-browser-upload';
+import {
+  isCompleteMomentKey,
+  MOMENT_KEY_FORMAT_MESSAGE,
+  MOMENT_KEY_PLACEHOLDER,
+  normalizeMomentKey,
+} from '@/lib/code-generator';
 
 interface MediaItem {
   type: 'image' | 'video' | 'audio' | 'text';
@@ -173,10 +180,11 @@ function UnlockPageContent() {
 
   // Upload: validate code when it changes
   useEffect(() => {
-    if (uploadCode && uploadCode.length >= 10) {
+    const normalized = normalizeMomentKey(uploadCode);
+    if (isCompleteMomentKey(normalized)) {
       setUploadValidating(true);
       setUploadError(null);
-      fetch(`/api/media/validate-code?code=${encodeURIComponent(uploadCode.toUpperCase())}`)
+      fetch(`/api/media/validate-code?code=${encodeURIComponent(normalized)}`)
         .then((r) => parseResponseSafely(r))
         .then((data) => {
           setUploadValid(!!data.valid);
@@ -195,9 +203,10 @@ function UnlockPageContent() {
 
   // Upload: load media when valid
   useEffect(() => {
-    if (!uploadValid || !uploadCode || uploadCode.length < 10) return;
+    const normalizedUploadCode = normalizeMomentKey(uploadCode);
+    if (!uploadValid || !isCompleteMomentKey(normalizedUploadCode)) return;
     setLoadingMedia(true);
-    fetch(`/api/media/list?code=${encodeURIComponent(uploadCode.toUpperCase())}`)
+    fetch(`/api/media/list?code=${encodeURIComponent(normalizedUploadCode)}`)
       .then((r) => parseResponseSafely(r))
       .then((data) => {
         if (data.media && data.media.length > 0) setMedia(data.media[0]);
@@ -237,7 +246,7 @@ function UnlockPageContent() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            code: uploadCode.toUpperCase(),
+            code: normalizeMomentKey(uploadCode),
             fileName: file.name,
             contentType,
             fileSize: file.size,
@@ -267,7 +276,7 @@ function UnlockPageContent() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            code: uploadCode.toUpperCase(),
+            code: normalizeMomentKey(uploadCode),
             mediaType,
             objectKey,
           }),
@@ -313,7 +322,7 @@ function UnlockPageContent() {
     if (!uploadCode || !media || deletingMedia) return;
     setDeletingMedia(true);
     try {
-      const payload = { code: uploadCode.toUpperCase(), mediaUrl: media.url };
+      const payload = { code: normalizeMomentKey(uploadCode), mediaUrl: media.url };
       let res: Response;
       try {
         res = await fetch('/api/media/delete', {
@@ -339,13 +348,14 @@ function UnlockPageContent() {
   };
 
   const handleUnlock = async () => {
-    if (!unlockCode || unlockCode.length < 10) {
-      setUnlockError('Please enter a valid code');
+    const normalized = normalizeMomentKey(unlockCode);
+    if (!isCompleteMomentKey(normalized)) {
+      setUnlockError(MOMENT_KEY_FORMAT_MESSAGE);
       setUnlockMomentModal({
         open: true,
         variant: 'gentle',
         title: 'Almost there',
-        message: 'Please enter your full Moment Key in the format UNIKMO-XXXX-XXXX-XXX.',
+        message: MOMENT_KEY_FORMAT_MESSAGE,
         emoji: '🔑✨',
       });
       return;
@@ -356,7 +366,7 @@ function UnlockPageContent() {
       const res = await fetch('/api/unlock', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ code: unlockCode.toUpperCase().trim() }),
+        body: JSON.stringify({ code: normalized }),
       });
       const data = await parseResponseSafely(res);
       if (!res.ok) {
@@ -466,7 +476,7 @@ function UnlockPageContent() {
 
   return (
     <motion.div
-      className="min-h-screen bg-[#FDF9F5] text-[#2D2926]"
+      className="min-h-screen bg-[#FCF9F4] text-[#22323A]"
       animate={
         showCelebration
           ? { x: [0, -2, 2, -1, 1, 0], y: [0, 1, -1, 1, -1, 0] }
@@ -478,18 +488,18 @@ function UnlockPageContent() {
         ease: 'easeInOut',
       }}
     >
-      <header className="border-b border-[#2D2926]/10 bg-[#FDF9F5]/95 sticky top-0 z-40">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/" className="font-serif text-lg tracking-wide text-[#2D2926]/80 hover:text-[#2D2926]">
-            UNIKMO
+      <header className="sticky top-0 z-40 border-b border-[#22323A]/[0.06] bg-[#FCF9F4]/95 backdrop-blur-xl">
+        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-12">
+          <Link href="/" aria-label="UNIKMO home" className="inline-flex shrink-0 items-center">
+            <Image src="/unikmo-logo.svg" alt="UNIKMO" width={729} height={220} priority className="h-8 w-auto sm:h-9" />
           </Link>
-          <Link href="/" className="text-xs sm:text-sm text-[#2D2926]/60 hover:text-[#2D2926]">
+          <Link href="/" className="text-xs text-[#22323A]/60 hover:text-[#22323A] sm:text-sm">
             ← Home
           </Link>
         </div>
       </header>
 
-      <main id="main" tabIndex={-1} className="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+      <main id="main" tabIndex={-1} className={`mx-auto px-5 py-10 sm:px-6 sm:py-14 ${unlocked ? 'max-w-4xl' : 'max-w-xl'}`}>
         {!unlocked && (
           <motion.div
             initial={{ opacity: 0, y: 12 }}
@@ -529,17 +539,18 @@ function UnlockPageContent() {
           <div className="rounded-xl bg-white/60 border border-[#2D2926]/10 p-4 sm:p-6 shadow-sm">
             {!unlocked ? (
               <>
-                <label htmlFor="moment-code" className="block text-sm font-medium text-[#2D2926] mb-2">Moment Code</label>
+                <label htmlFor="moment-code" className="block text-sm font-medium text-[#2D2926] mb-2">Moment Key</label>
                 <input
                   id="moment-code"
                   name="momentCode"
                   autoComplete="off"
+                  spellCheck={false}
                   type="text"
                   value={unlockCode}
                   onChange={(e) => setUnlockCode(e.target.value.toUpperCase())}
                   onKeyDown={(e) => e.key === 'Enter' && handleUnlock()}
-                  placeholder="UNIKMO-XXXX-XXXX-XXX"
-                  className="w-full px-4 py-3 rounded-lg border border-[#2D2926]/20 bg-white text-[#2D2926] placeholder-[#2D2926]/40 focus:outline-none focus:ring-2 focus:ring-[#2D2926]/20"
+                  placeholder={MOMENT_KEY_PLACEHOLDER}
+                  className="w-full rounded-xl border border-[#D3C7BB] bg-[#FCF9F4] px-4 py-3 font-mono tracking-wide text-[#22323A] placeholder-[#22323A]/35 focus:outline-none focus:ring-2 focus:ring-[#B38846]/40 focus:border-[#B38846]"
                   disabled={unlockLoading}
                 />
                 {unlockError && <p className="mt-2 text-sm text-red-600">{unlockError}</p>}

@@ -5,6 +5,7 @@ import { isRetailKeyEligible } from '@/lib/retail-key-eligibility';
 import '@/models/Order';
 import '@/models/User';
 import { sendUnlockNotificationEmail } from '@/lib/email';
+import { normalizeMomentKey } from '@/lib/code-generator';
 
 // Simple in-memory rate limiting (in production, use Redis)
 const rateLimitMap = new Map<string, { count: number; resetTime: number }>();
@@ -60,27 +61,28 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const code =
+    const rawCode =
       body &&
       typeof body === 'object' &&
       'code' in body &&
       typeof (body as { code: unknown }).code === 'string'
         ? (body as { code: string }).code
         : '';
+    const code = normalizeMomentKey(rawCode);
 
-    if (!code || !code.trim()) {
+    if (!code) {
       return NextResponse.json({ error: 'Code is required' }, { status: 400 });
     }
 
     await connectDB();
 
-    const momentCode = await MomentCode.findOne({ code: code.toUpperCase().trim() })
+    const momentCode = await MomentCode.findOne({ code })
       .populate('user', 'email')
       .populate('order', 'orderReference');
 
     if (!momentCode) {
       return NextResponse.json(
-        { error: 'Invalid code' },
+        { error: 'We could not find this Moment Key. Please check it and try again.' },
         { status: 404 }
       );
     }

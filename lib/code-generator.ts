@@ -25,3 +25,16 @@ export function parseMomentCode(code: string): { quantity: Quantity; deliveryTyp
 export function isMomentCodeFormat(code: string): boolean {
   return /^[A-HJ-NP-Z2-9]{4}-[A-HJ-NP-Z2-9]{4}$/.test(code.toUpperCase()) || parseMomentCode(code) !== null;
 }
+
+export const MOMENT_KEY_PLACEHOLDER = 'XXXX-XXXX';
+export const MOMENT_KEY_FORMAT_MESSAGE = 'Please enter your Moment Key in the format XXXX-XXXX.';
+
+/** Uppercase a key and drop spaces so `vrfj-vrum` and `VRFJ - VRUM` match stored keys. */
+export function normalizeMomentKey(code: string): string {
+  return code.trim().toUpperCase().replace(/\s+/g, '');
+}
+
+/** Current XXXX-XXXX keys (9 characters) and legacy UNIKMO-... keys. */
+export function isCompleteMomentKey(code: string): boolean {
+  return isMomentCodeFormat(normalizeMomentKey(code));
+}

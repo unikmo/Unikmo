@@ -2,13 +2,14 @@ import { NextRequest, NextResponse } from 'next/server';
 import connectDB from '@/lib/db';
 import MomentCode from '@/models/MomentCode';
 import { isRetailKeyEligible } from '@/lib/retail-key-eligibility';
+import { normalizeMomentKey } from '@/lib/code-generator';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
   try {
     const searchParams = request.nextUrl.searchParams;
-    const code = searchParams.get('code')?.toUpperCase().trim();
+    const code = normalizeMomentKey(searchParams.get('code') || '');
 
     if (!code) {
       return NextResponse.json({ error: 'Code is required' }, { status: 400 });
@@ -23,8 +24,8 @@ export async function GET(request: NextRequest) {
         {
           valid: false,
           reason: 'invalid',
-          error: 'Invalid code',
-          message: 'We could not find this Moment Code. Please check the key and try again.',
+          error: 'We could not find this Moment Key. Please check it and try again.',
+          message: 'We could not find this Moment Key. Keys look like XXXX-XXXX.',
         },
         { status: 200 }
       );
