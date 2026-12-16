@@ -4,19 +4,17 @@ import { COMPANY } from '@/lib/company';
 
 export const metadata: Metadata = {
   title: 'Legal Notice | UNIKMO',
-  description: `Company and contact information for UNIKMO, operated by ${COMPANY.legalName} (Wyoming, USA). Also serves as the imprint for visitors in the EU/EEA.`,
+  description: `Company and contact information for UNIKMO, operated by ${COMPANY.legalName} (Estonia). Also serves as the imprint for visitors in the EU/EEA.`,
   alternates: { canonical: 'https://www.unikmo.com/imprint' },
 };
 
 const rows: Array<[string, React.ReactNode]> = [
   ['Company', COMPANY.legalName],
-  ['Entity type', 'Limited Liability Company (LLC)'],
+  ['Entity type', 'Estonian private limited company (OÜ)'],
   ['Product', COMPANY.product],
-  ['State of formation', `${COMPANY.formationState}, ${COMPANY.formationCountry}`],
-  ['Wyoming Secretary of State filing ID', COMPANY.filingId],
-  ['Principal / mailing address', COMPANY.addressOneLine],
-  ['Registered agent', COMPANY.registeredAgent],
-  ['Represented by', `Manager of ${COMPANY.legalName}`],
+  ['Place of registration', `${COMPANY.formationState}, ${COMPANY.formationCountry}`],
+  ['Registration number', COMPANY.filingId],
+  ['Registered address', COMPANY.addressOneLine],
   [
     'Email',
     <a key="e" href={`mailto:${COMPANY.email}`} className="underline decoration-[#B38846]/50 underline-offset-4 hover:text-[#B38846]">
@@ -29,7 +27,7 @@ export default function LegalNoticePage() {
   return (
     <LegalPageShell
       title="Legal Notice"
-      intro={`UNIKMO is a product of ${COMPANY.legalName}, a Wyoming limited liability company. This page also serves as the imprint (Impressum) for visitors in the EU/EEA.`}
+      intro={`UNIKMO is a product of ${COMPANY.legalName}, an Estonian private limited company. This page also serves as the imprint (Impressum) for visitors in the EU/EEA.`}
     >
       <LegalSection heading="Company information">
         <dl className="divide-y divide-[#22323A]/[0.08] border-y border-[#22323A]/[0.08]">
