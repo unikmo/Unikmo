@@ -24,7 +24,7 @@ export default function SiteFooter() {
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <span>UNIKMO &copy; {year}</span>
             <span aria-hidden="true" className="text-[#22323A]/20">|</span>
-            <span>{COMPANY.legalName}, Wyoming, USA</span>
+            <span>{COMPANY.legalName}, Estonia</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0">
