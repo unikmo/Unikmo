@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { COMPANY } from '@/lib/company';
 import SocialLinks from '@/components/SocialLinks';
 
 const legal = [
@@ -23,8 +22,6 @@ export default function SiteFooter() {
         <div className="flex flex-col items-center gap-4 text-[12px] uppercase tracking-[0.1em] text-[#22323A]/65 sm:flex-row sm:justify-between">
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <span>UNIKMO &copy; {year}</span>
-            <span aria-hidden="true" className="text-[#22323A]/20">|</span>
-            <span>{COMPANY.legalName}, Estonia</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-0">
