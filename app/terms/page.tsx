@@ -14,8 +14,8 @@ export default function TermsPage() {
   return (
     <LegalPageShell
       title="Terms &amp; Conditions"
-      intro={`These Terms are a contract between you and ${COMPANY.legalName}, a Wyoming (USA) limited liability company that operates UNIKMO ("UNIKMO", "we", "us"). By purchasing or using UNIKMO you agree to them.`}
-      updated="November 2026"
+      intro={`These Terms are a contract between you and ${COMPANY.legalName}, an Estonian private limited company that operates UNIKMO ("UNIKMO", "we", "us"). By purchasing or using UNIKMO you agree to them.`}
+      updated="December 2026"
     >
       <LegalSection heading="1. Who you are contracting with">
         <p>
@@ -147,14 +147,10 @@ export default function TermsPage() {
 
       <LegalSection heading="14. Governing law &amp; disputes">
         <p>
-          These Terms are governed by the laws of {COMPANY.governingLaw}, without regard to its conflict-of-law rules.
-          The state and federal courts located in Wyoming have exclusive jurisdiction over any dispute, and you consent
-          to venue there.
+          These Terms are subject to applicable law and mandatory consumer protections.
         </p>
         <p>
-          If you are a consumer resident outside the United States, this choice of law and venue does not deprive you of
-          the protection of mandatory consumer-protection provisions of the country in which you habitually reside, and
-          you may also be able to bring proceedings in your local courts.
+          If you are a consumer, mandatory protections and rights to bring proceedings in your local courts may apply.
         </p>
       </LegalSection>
     </LegalPageShell>

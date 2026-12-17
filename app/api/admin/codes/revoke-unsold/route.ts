@@ -18,8 +18,9 @@ export async function POST(request: NextRequest) {
       new Set(ids).size !== ids.length) {
     return NextResponse.json({ error: 'Supply 1-100 distinct code IDs' }, { status: 400 });
   }
+  const validIds = ids as string[];
   await connectDB();
-  const candidates = await MomentCode.find({ _id: { $in: ids }, status: 'new', retailPack: { $exists: false }, 'media.0': { $exists: false } })
+  const candidates = await MomentCode.find({ _id: { $in: validIds }, status: 'new', retailPack: { $exists: false }, 'media.0': { $exists: false } })
     .select('_id code order status').lean();
   // A valid code can belong to a paid order. Require an explicit per-code confirmation.
   const matched = candidates.map(x => ({ id: String(x._id), code: x.code, linkedOrder: Boolean(x.order) }));
@@ -30,7 +31,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'Cannot bulk revoke codes with orders or ineligible codes; review the dry run.', eligible: matched }, { status: 409 });
   }
   const result = await MomentCode.updateMany({
-    _id: { $in: ids }, status: 'new', order: { $exists: false },
+    _id: { $in: validIds }, status: 'new', order: { $exists: false },
     retailPack: { $exists: false }, 'media.0': { $exists: false },
   }, { $set: { status: 'revoked', unlockable: false } });
   return NextResponse.json({ revoked: result.modifiedCount, requested: ids.length });
