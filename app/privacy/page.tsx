@@ -16,8 +16,8 @@ export default function PrivacyPage() {
   return (
     <LegalPageShell
       title="Privacy Policy"
-      intro={`UNIKMO is operated by ${COMPANY.legalName}, a Wyoming (USA) limited liability company ("UNIKMO", "we", "us"). This policy explains what personal information we handle and the choices you have. It applies to unikmo.com and the connected upload and unlock pages.`}
-      updated="November 2026"
+      intro={`UNIKMO is operated by ${COMPANY.legalName}, an Estonian private limited company ("UNIKMO", "we", "us"). This policy explains what personal information we handle and the choices you have. It applies to unikmo.com and the connected upload and unlock pages.`}
+      updated="December 2026"
     >
       <LegalSection heading="1. Who is responsible">
         <p>
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
 
       <LegalSection heading="6. International transfers">
         <p>
-          We are based in the United States and our providers may process data in the US and other countries. Where we
+          We are based in Estonia and our providers may process data in the US and other countries. Where we
           transfer personal information out of the EEA or UK, we rely on appropriate safeguards such as the European
           Commission&rsquo;s Standard Contractual Clauses.
         </p>
@@ -163,9 +163,7 @@ export default function PrivacyPage() {
 
       <LegalSection heading="14. Governing law">
         <p>
-          This policy and any dispute relating to it are governed by the laws of {COMPANY.governingLaw}, without regard to
-          conflict-of-law rules, and subject to the mandatory data protection and consumer laws that apply to you as a
-          resident of your own country or state.
+          This policy is subject to applicable data protection and consumer laws.
         </p>
       </LegalSection>
     </LegalPageShell>

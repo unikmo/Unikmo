@@ -3,20 +3,18 @@
  * so the details stay consistent. Update here if the entity or address changes.
  */
 export const COMPANY = {
-  legalName: 'TSquare Ventures LLC',
+  legalName: 'PlanetHike OÜ',
   product: 'UNIKMO',
-  formationState: 'Wyoming',
-  formationCountry: 'United States',
-  filingId: '2026-002072750',
+  formationState: 'Tallinn',
+  formationCountry: 'Estonia',
+  filingId: '17233027',
   address: {
-    line1: '30 N Gould St, Ste R',
-    city: 'Sheridan',
-    region: 'WY',
-    postalCode: '82801',
-    country: 'United States',
+    line1: 'Järvevana tee 9',
+    city: 'Tallinn',
+    region: 'Harju',
+    postalCode: '11314',
+    country: 'Estonia',
   },
-  addressOneLine: '30 N Gould St, Ste R, Sheridan, WY 82801, United States',
-  registeredAgent: 'Registered Agents Inc, 30 N Gould St, Ste R, Sheridan, WY 82801',
+  addressOneLine: 'Järvevana tee 9, 11314 Tallinn, Estonia',
   email: 'hello@unikmo.com',
-  governingLaw: 'the State of Wyoming, United States',
 } as const;
