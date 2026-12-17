@@ -27,6 +27,8 @@ jobs:
         run: npm ci
       - name: Offline identifier regression checks
         run: npm run qa:offline
+      - name: Lint
+        run: npm run lint
       - name: TypeScript
         run: npx tsc --noEmit
       - name: Dependency security audit
