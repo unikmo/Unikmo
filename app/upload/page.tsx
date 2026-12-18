@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 
 import { useState, useCallback, useEffect, useRef, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
@@ -96,21 +97,7 @@ function UploadPageContent() {
     );
   };
 
-  // Load existing media when code is validated
-  useEffect(() => {
-    if (code && code.length > 0) {
-      validateCode(code);
-    }
-  }, [code]);
-
-  // Load media when code is valid
-  useEffect(() => {
-    if (isValid) {
-      loadMedia();
-    }
-  }, [isValid, code]);
-
-  const loadMedia = async () => {
+  async function loadMedia() {
     const normalized = normalizeMomentKey(code);
     if (!isCompleteMomentKey(normalized)) return;
 
@@ -128,7 +115,7 @@ function UploadPageContent() {
     }
   };
 
-  const validateCode = async (codeToValidate: string) => {
+  async function validateCode(codeToValidate: string) {
     const normalized = normalizeMomentKey(codeToValidate);
     if (!isCompleteMomentKey(normalized)) {
       const stillTypingLegacy = normalized.startsWith('UNIKMO') && normalized.length < 20;
@@ -170,6 +157,21 @@ function UploadPageContent() {
     }
   };
 
+  // Load existing media when code is validated
+  useEffect(() => {
+    if (code && code.length > 0) {
+      validateCode(code);
+    }
+  }, [code]);
+
+  // Load media when code is valid
+  useEffect(() => {
+    if (isValid) {
+      loadMedia();
+    }
+  }, [isValid, code]);
+
+
   const handleDragOver = useCallback((e: React.DragEvent) => {
     e.preventDefault();
     e.stopPropagation();
@@ -182,36 +184,7 @@ function UploadPageContent() {
     setIsDragging(false);
   }, []);
 
-  const handleDrop = useCallback(
-    async (e: React.DragEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
-      setIsDragging(false);
-
-      if (!isValid || uploading) return;
-
-      const file = e.dataTransfer.files?.[0];
-      if (!file) return;
-      cancelRequestedRef.current = false;
-      await uploadFile(file);
-    },
-    [isValid, uploading]
-  );
-
-  const handleFileSelect = useCallback(
-    async (e: React.ChangeEvent<HTMLInputElement>) => {
-      if (!e.target.files || !isValid || uploading) return;
-      const file = e.target.files[0];
-      if (!file) return;
-      cancelRequestedRef.current = false;
-      await uploadFile(file);
-      // Reset input
-      e.target.value = '';
-    },
-    [isValid, uploading]
-  );
-
-  const uploadFile = async (file: File) => {
+  async function uploadFile(file: File) {
     if (!code || !isValid) return;
     if (media.length > 0) {
       showMomentModal({
@@ -460,6 +433,31 @@ function UploadPageContent() {
     }
   };
 
+  const handleDrop = async (e: React.DragEvent) => {
+      e.preventDefault();
+      e.stopPropagation();
+      setIsDragging(false);
+
+      if (!isValid || uploading) return;
+
+      const file = e.dataTransfer.files?.[0];
+      if (!file) return;
+      cancelRequestedRef.current = false;
+      await uploadFile(file);
+    };
+
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+      if (!e.target.files || !isValid || uploading) return;
+      const file = e.target.files[0];
+      if (!file) return;
+      cancelRequestedRef.current = false;
+      await uploadFile(file);
+      // Reset input
+      e.target.value = '';
+    };
+
+
+
   const handleDeleteMedia = async (mediaUrl: string) => {
     if (!code || !mediaUrl || deletingMediaUrl) return;
 
@@ -534,7 +532,7 @@ function UploadPageContent() {
       />
       <header className="sticky top-0 z-40 border-b border-[#22323A]/[0.06] bg-[#FCF9F4]/95 backdrop-blur-xl">
         <div className="mx-auto flex h-[72px] max-w-[1440px] items-center px-5 sm:px-8 lg:px-12">
-          <a href="/" className="inline-flex shrink-0 items-center" aria-label="UNIKMO home">
+          <Link href="/" className="inline-flex shrink-0 items-center" aria-label="UNIKMO home">
             <Image
               src="/unikmo-logo.svg"
               alt="UNIKMO"
@@ -543,7 +541,7 @@ function UploadPageContent() {
               priority
               className="h-8 w-auto sm:h-9"
             />
-          </a>
+          </Link>
         </div>
       </header>
       <main className="mx-auto w-full max-w-xl px-5 py-10 sm:px-6 sm:py-16">

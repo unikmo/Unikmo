@@ -212,7 +212,7 @@ export default function TestPage() {
       });
       const data = await response.json();
       if (!response.ok || !data.checkoutUrl) throw new Error(data.error || 'Checkout is unavailable');
-      window.location.href = data.checkoutUrl;
+      window.location.assign(data.checkoutUrl);
     } catch (error) {
       setCheckoutError(error instanceof Error ? error.message : 'Checkout is unavailable');
       setStartingCheckout(null);

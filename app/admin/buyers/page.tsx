@@ -20,11 +20,7 @@ export default function BuyersPage() {
   const [sortBy, setSortBy] = useState('createdAt');
   const [sortOrder, setSortOrder] = useState('desc');
 
-  useEffect(() => {
-    fetchBuyers();
-  }, [search, sortBy, sortOrder]);
-
-  const fetchBuyers = async () => {
+  async function fetchBuyers() {
     try {
       const params = new URLSearchParams({
         search,
@@ -44,6 +40,10 @@ export default function BuyersPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchBuyers();
+  }, [search, sortBy, sortOrder]);
 
   if (loading) {
     return (
