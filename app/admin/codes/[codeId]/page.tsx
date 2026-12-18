@@ -33,11 +33,7 @@ export default function CodeDetailPage() {
   const [loading, setLoading] = useState(true);
   const [selectedMedia, setSelectedMedia] = useState<MediaItem | null>(null);
 
-  useEffect(() => {
-    fetchCode();
-  }, [codeId]);
-
-  const fetchCode = async () => {
+  async function fetchCode() {
     try {
       const response = await fetch(`/api/admin/codes/${codeId}`);
       if (response.status === 401) {
@@ -52,6 +48,10 @@ export default function CodeDetailPage() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchCode();
+  }, [codeId]);
 
   if (loading) {
     return (

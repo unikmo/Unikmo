@@ -31,7 +31,7 @@ export default function CodesPage() {
     fetchCodes();
   }, [search, statusFilter, quantityFilter, deliveryTypeFilter]);
 
-  const fetchCodes = async () => {
+  async function fetchCodes() {
     try {
       const params = new URLSearchParams();
       if (search) params.append('search', search);

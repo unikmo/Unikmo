@@ -31,7 +31,7 @@ function restoreEnv() {
   globalThis.fetch = originalFetch;
 }
 
-function useEnv(values: { url?: string; secret?: string }) {
+function configureTestEnv(values: { url?: string; secret?: string }) {
   if (values.url === undefined) delete process.env.TISONIK_CODES_API_URL;
   else process.env.TISONIK_CODES_API_URL = values.url;
   if (values.secret === undefined) delete process.env.TISONIK_API_SECRET;
@@ -122,24 +122,24 @@ async function main() {
   assert.equal(tisonikCodeRequestBody({ ...activeInput, guestReference: 'a'.repeat(81) }), null);
 
   try {
-    useEnv({});
+    configureTestEnv({});
     let called = false;
     globalThis.fetch = (async () => {
       called = true;
       throw new Error('fetch should not be called');
     }) as typeof fetch;
     assert.deepEqual(await syncTisonikCode(activeInput), { synced: false, skipped: true, reason: 'not_configured' });
-    useEnv({ url: endpoint });
+    configureTestEnv({ url: endpoint });
     assert.deepEqual(await syncTisonikCode(activeInput), { synced: false, skipped: true, reason: 'not_configured' });
-    useEnv({ secret });
+    configureTestEnv({ secret });
     assert.deepEqual(await syncTisonikCode(activeInput), { synced: false, skipped: true, reason: 'not_configured' });
-    useEnv({ url: 'http://tisonik.com/api/integrations/unikmo/codes', secret });
+    configureTestEnv({ url: 'http://tisonik.com/api/integrations/unikmo/codes', secret });
     assert.deepEqual(await syncTisonikCode(activeInput), { synced: false, skipped: true, reason: 'not_configured' });
-    useEnv({ url: 'https://127.0.0.1/api/integrations/unikmo/codes', secret });
+    configureTestEnv({ url: 'https://127.0.0.1/api/integrations/unikmo/codes', secret });
     assert.deepEqual(await syncTisonikCode(activeInput), { synced: false, skipped: true, reason: 'not_configured' });
     assert.equal(called, false);
 
-    useEnv({ url: endpoint, secret });
+    configureTestEnv({ url: endpoint, secret });
     assert.deepEqual(await syncTisonikCode({ ...activeInput, hotelId: 'bad id' }), { synced: false, status: 400, error: 'Invalid code data' });
     assert.equal(called, false);
 
