@@ -1,8 +1,7 @@
 name: Legacy cPanel deployment (manual only)
 
 on:
-  push:
-    branches: [main]
+  # The live site runs on the VPS; this legacy workflow is manual only.
   workflow_dispatch:
 
 concurrency:
@@ -55,3 +54,4 @@ jobs:
             mirror -R --parallel=4 --verbose=1 --exclude-glob .env* --exclude-glob .git* ./dist-app ./unikmo-app;
             bye
           "
+
