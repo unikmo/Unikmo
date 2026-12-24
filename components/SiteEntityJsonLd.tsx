@@ -1,5 +1,3 @@
-import { VISIBLE_SOCIAL_ACCOUNTS } from '@/lib/social';
-
 export default function SiteEntityJsonLd() {
   const entityGraph = {
     '@context': 'https://schema.org',
@@ -11,7 +9,7 @@ export default function SiteEntityJsonLd() {
         legalName: 'PlanetHike OÜ',
         url: 'https://www.unikmo.com/',
         description:
-          'UNIKMO creates physical keepsake cards that unlock a private digital memory such as a video, voice note, photo, or written message.',
+          'UNIKMO creates branded physical keepsakes and personalized guest experiences for luxury hotels and resorts.',
         email: 'hello@unikmo.com',
         address: {
           '@type': 'PostalAddress',
@@ -28,9 +26,6 @@ export default function SiteEntityJsonLd() {
           url: 'https://www.unikmo.com/contact',
           availableLanguage: 'en',
         },
-        sameAs: [
-          ...VISIBLE_SOCIAL_ACCOUNTS.map((a) => a.url),
-        ],
         logo: {
           '@type': 'ImageObject',
           '@id': 'https://www.unikmo.com/#logo',
@@ -46,7 +41,7 @@ export default function SiteEntityJsonLd() {
         name: 'UNIKMO',
         url: 'https://www.unikmo.com/',
         description:
-          'A physical card that gives someone a private route back to a video, voice note, photo, or written message.',
+          'A signature hotel card connecting a personal welcome to a private digital keepsake.',
         logo: { '@id': 'https://www.unikmo.com/#logo' },
       },
       {
@@ -55,22 +50,10 @@ export default function SiteEntityJsonLd() {
         url: 'https://www.unikmo.com/',
         name: 'UNIKMO',
         description:
-          'Official website for UNIKMO physical memory cards, private digital moments, and the optional Curated UNIKMO service.',
+          'Official website for UNIKMO luxury hospitality keepsakes and guest experiences.',
         publisher: { '@id': 'https://www.unikmo.com/#organization' },
         inLanguage: 'en',
         hasPart: [
-          {
-            '@type': 'WebPage',
-            '@id': 'https://www.unikmo.com/how-unikmo-works#webpage',
-            url: 'https://www.unikmo.com/how-unikmo-works',
-            name: 'How UNIKMO Works',
-          },
-          {
-            '@type': 'WebPage',
-            '@id': 'https://www.unikmo.com/curated#webpage',
-            url: 'https://www.unikmo.com/curated',
-            name: 'Curated UNIKMO',
-          },
           {
             '@type': 'WebPage',
             url: 'https://www.unikmo.com/faq',
