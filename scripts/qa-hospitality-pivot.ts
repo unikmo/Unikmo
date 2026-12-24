@@ -16,10 +16,12 @@ async function verify() {
     assert(existsSync(preserved), `Customer/guest route missing: ${preserved}`);
   }
   const home = readFileSync('app/page.tsx', 'utf8');
-  assert(home.includes('Your guests check out.'));
+  assert(home.includes('Turn every VIP check-in'));
+  assert(home.includes('100 branded cards. $850.'));
+  assert(home.includes('Three-year private archive'));
   assert(home.includes('https://tisonik.com/hotels'));
   assert(home.includes('href="/unlock"'));
-  assert(home.includes('Request a private demonstration'));
+  assert(home.includes('Request a physical sample'));
   assert(!home.includes('Choose Your Card') && !home.includes('TestPage'));
   assert(!readFileSync('app/sitemap.ts', 'utf8').includes('thoughtful-gifts'));
   console.log('PASS luxury hospitality homepage, temporary marketing redirects, Tisonik and existing customer routes.');
