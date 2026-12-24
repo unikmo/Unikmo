@@ -31,8 +31,8 @@ export default function LegalPageShell({
             />
           </Link>
           <nav className="ml-auto hidden items-center gap-7 text-[11px] text-[#22323A]/65 md:flex">
-            <Link href="/how-unikmo-works" className="hover:text-[#B38846]">How it works</Link>
-            <Link href="/faq" className="hover:text-[#B38846]">FAQ</Link>
+            <Link href="/#how" className="hover:text-[#B38846]">The experience</Link>
+            <Link href="/faq" className="hover:text-[#B38846]">Customer support</Link>
             <Link href="/contact" className="hover:text-[#B38846]">Contact</Link>
           </nav>
         </div>
