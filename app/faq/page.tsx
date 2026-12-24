@@ -4,59 +4,21 @@ import Link from 'next/link';
 import SiteFooter from '@/components/SiteFooter';
 
 export const metadata: Metadata = {
-  title: 'Questions about UNIKMO | UNIKMO',
-  description: 'Answers to common questions about UNIKMO cards, private memories, QR and access codes, privacy, delivery, and storage.',
+  title: 'Existing card support | UNIKMO',
+  description: 'Help with existing cards, private memories, QR and access codes, privacy, and hotel pilot enquiries.',
   alternates: { canonical: 'https://www.unikmo.com/faq' },
 };
 
 const FAQ_ITEMS = [
-  {
-    q: 'What is UNIKMO?',
-    a: 'UNIKMO connects a physical card to a private memory. You add a video, photo, voice note, or written message; the recipient scans the card and enters its private access code to open it.',
-  },
-  {
-    q: 'How does it work?',
-    a: 'Choose your card, create your private memory, and give the card to someone special. They scan its QR code, enter the private code, and open the memory in their browser — no app or recipient account required.',
-  },
-  { q: 'Can hotels offer UNIKMO cards to guests for purchase?', a: 'Yes. Hotels can hold a supply of UNIKMO cards and offer them to guests who want to give someone a private memory, with the hotel earning a commission on cards sold. Terms are agreed with each property. Contact us to discuss.' },
-  { q: 'How do hotel and cruise cards differ?', a: 'Each hotel card has its own unique code. Cruise welcome cards share one voyage code across cards for the same sailing. Both include TISONIK. For the first one-ship / one-property pilot, pricing is deliberately simple and low ($5 per guest on ships / $8 per stay in hotels); after a successful pilot we move to standard commercial pricing.' },
-  { q: 'How do curated cruise photo cards work?', a: 'A purchased curated photo and video collection is linked to a code on its activated card. Additional copies cost $12 per card and use the same code to access the same purchased collection. Photos can be downloaded; video is normally available for streaming.' },
-  { q: 'How long is a curated cruise photo collection kept?', a: 'The curated cruise photo product is planned to include 10 years of access, followed by an optional five-year renewal for $9 per collection code. One renewal covers all cards sharing that code. A one-month grace period and advance notice are planned; the full retention commitment takes effect only when confirmed in the applicable purchase terms.' },
-  { q: 'What can I upload?', a: 'You can add a video, photo, voice note, or written message.' },
-  { q: 'Can hotels offer UNIKMO cards to guests for purchase?', a: 'Yes. Hotels can hold a supply of UNIKMO cards and offer them to guests who want to give someone a private memory, with the hotel earning a commission on cards sold. Terms are agreed with each property. Contact us to discuss.' },
-  { q: 'Does the recipient need an app?', a: 'No. The recipient does not need to download an app or create an account.' },
-  {
-    q: 'Is the memory private?',
-    a: 'Memories are private by default. Access requires the UNIKMO link and the card’s private code, so keep the card and code within the people you intend to share it with.',
-  },
-  {
-    q: 'Can I change the memory later?',
-    a: 'Once a Moment is submitted, it cannot currently be edited or reassigned. Review the memory carefully before completing your upload.',
-  },
-  {
-    q: 'When should I give someone a UNIKMO card?',
-    a: 'UNIKMO is made for moments that deserve more than a message — birthdays, anniversaries, long-distance relationships, wedding mornings, open-when messages, apologies, family memories, graduations, and messages from far away.',
-  },
-  {
-    q: 'What is the difference between the card options?',
-    a: 'Single Key gives you one physical card and one private memory. 4-Key Bundle gives you four cards and four separate private memories. 7-Key Bundle gives you seven cards and seven separate private memories.',
-  },
-  {
-    q: 'What happens if the card or private code is lost?',
-    a: 'Contact UNIKMO support with your order details. We will review the available recovery or replacement options, but access cannot be guaranteed without verification.',
-  },
-  {
-    q: 'How long will the memory remain available?',
-    a: 'UNIKMO aims to provide long-term access, but does not promise permanent storage. Storage services may change, and reasonable notice will be provided where possible.',
-  },
-  {
-    q: 'Do you ship internationally?',
-    a: 'Shipping availability depends on the destination. You can check available shipping options at checkout.',
-  },
-  {
-    q: 'Is this a digital gift or a physical gift?',
-    a: 'Both. UNIKMO connects a physical keepsake card to a private digital memory.',
-  },
+  { q: 'How do I open an existing UNIKMO memory?', a: 'Scan the QR code on your card and follow the instructions, or use Open a memory and enter your private Moment Key. No recipient account or app is required.' },
+  { q: 'Can I still use my existing card?', a: 'Yes. Existing UNIKMO cards and orders remain supported. For help with your order, card, or previous Curated UNIKMO purchase, contact our team.' },
+  { q: 'Can I order an individual gift card?', a: 'Individual consumer gifting is paused while we focus on luxury hospitality. Existing orders and memories remain supported.' },
+  { q: 'What can I upload to an existing eligible memory?', a: 'You can add a video, photo, voice note, or written message in accordance with the instructions for your card.' },
+  { q: 'Is the memory private?', a: 'Memories are private by default. Access requires the UNIKMO link and card’s private code. Keep your private code within the people you intend to share it with.' },
+  { q: 'Can I change a submitted memory?', a: 'Once a Moment is submitted, it cannot currently be edited or reassigned. Contact support if you need help.' },
+  { q: 'What happens if the card or private code is lost?', a: 'Contact UNIKMO support with your order details. We will review the available recovery or replacement options; access cannot be guaranteed without verification.' },
+  { q: 'How long will my memory remain available?', a: 'UNIKMO aims to provide long-term access, but does not promise permanent storage. Existing purchase terms continue to apply; contact support for the details of your order.' },
+  { q: 'How can my hotel try UNIKMO?', a: 'Contact us about your property and the VIP or celebration stays you would like to include. We will agree on branding, scope, and terms for your pilot.' },
 ];
 
 const faqSchema = {
@@ -78,24 +40,24 @@ export default function FaqPage() {
         <div className="mx-auto flex h-[72px] max-w-[1240px] items-center px-5 sm:px-8">
           <Link href="/" aria-label="UNIKMO home"><Image src="/unikmo-logo-header.png" alt="UNIKMO — The Key to Your Memory" width={729} height={220} priority className="h-8 w-auto sm:h-9" /></Link>
           <nav className="ml-auto hidden items-center gap-7 text-[12px] text-[#22323A]/65 md:flex">
-            <Link href="/#how-it-works" className="hover:text-[#B38846]">How it works</Link>
+            <Link href="/#how" className="hover:text-[#B38846]">How it works</Link>
             <Link href="/faq" className="text-[#B38846]">FAQ</Link>
           </nav>
-          <Link href="/#shop" className="ml-auto rounded-lg bg-[#B38846] px-5 py-3 text-[12px] font-medium text-white transition hover:bg-[#9F783D] md:ml-8">Choose Your Card</Link>
+          <Link href="/unlock" className="ml-auto rounded-lg bg-[#B38846] px-5 py-3 text-[12px] font-medium text-white transition hover:bg-[#9F783D] md:ml-8">Open a memory</Link>
         </div>
       </header>
 
       <main id="main" tabIndex={-1}>
         <section className="px-5 pb-12 pt-12 text-center sm:px-8 sm:pb-16 sm:pt-16">
           <div className="mx-auto max-w-[820px]">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#B38846]">Before you choose</p>
-            <h1 className="mt-4 font-serif text-[36px] leading-[1.04] tracking-[-0.025em] sm:text-[46px]">Questions about UNIKMO.</h1>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#B38846]">Customer support</p>
+            <h1 className="mt-4 font-serif text-[36px] leading-[1.04] tracking-[-0.025em] sm:text-[46px]">Your memories, still yours.</h1>
             <p className="mx-auto mt-5 max-w-[700px] text-[15px] leading-[1.7] text-[#22323A]/68 sm:text-[16px]">
-              <strong className="font-semibold text-[#22323A]">A physical card that unlocks your private video, voice note, photo or message.</strong> Here is what to know before you give one.
+              <strong className="font-semibold text-[#22323A]">A physical card that unlocks your private video, voice note, photo or message.</strong> Here is how to access and receive support for existing cards.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-              <Link href="/#shop" className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#B38846] px-7 text-[12px] font-medium text-white transition hover:bg-[#9F783D]">Choose Your Card</Link>
-              <Link href="/#how-it-works" className="inline-flex min-h-[44px] items-center text-[12px] font-medium text-[#22323A]/68 underline decoration-[#B38846]/45 underline-offset-4">See how it works</Link>
+              <Link href="/unlock" className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#B38846] px-7 text-[12px] font-medium text-white transition hover:bg-[#9F783D]">Open a memory</Link>
+              <Link href="/#how" className="inline-flex min-h-[44px] items-center text-[12px] font-medium text-[#22323A]/68 underline decoration-[#B38846]/45 underline-offset-4">For hotels</Link>
             </div>
           </div>
 
@@ -122,10 +84,10 @@ export default function FaqPage() {
 
         <section className="px-5 py-14 text-center sm:px-8 sm:py-16">
           <div className="mx-auto max-w-[760px]">
-            <p className="text-[12px] font-semibold uppercase tracking-[0.25em] text-[#B38846]">Ready when the moment is</p>
-            <h2 className="mt-3 font-serif text-[32px] leading-[1.06] sm:text-[40px]">Choose the card. Then make it personal.</h2>
-            <p className="mx-auto mt-4 max-w-[620px] text-[14px] leading-[1.7] text-[#22323A]/62">Single Key, 4-Key Bundle, or 7-Key Bundle — each card unlocks its own private memory.</p>
-            <Link href="/#shop" className="mt-7 inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#B38846] px-8 text-[12px] font-medium text-white transition hover:bg-[#9F783D]">Choose Your Card</Link>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.25em] text-[#B38846]">Customer support</p>
+            <h2 className="mt-3 font-serif text-[32px] leading-[1.06] sm:text-[40px]">Need help with your existing card?</h2>
+            <p className="mx-auto mt-4 max-w-[620px] text-[14px] leading-[1.7] text-[#22323A]/62">Access your existing private memory or contact us for help with your card.</p>
+            <Link href="/unlock" className="mt-7 inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#B38846] px-8 text-[12px] font-medium text-white transition hover:bg-[#9F783D]">Open a memory</Link>
           </div>
         </section>
       </main>
