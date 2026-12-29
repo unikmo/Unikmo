@@ -139,8 +139,8 @@ export default function CookiePolicyPage() {
 
       <LegalSection heading="6. Contact">
         <p>
-          Questions about this policy: email{' '}
-          <a href={`mailto:${COMPANY.email}`} className={link}>{COMPANY.email}</a>. The controller is {COMPANY.legalName},{' '}
+          Questions about this policy: use the{' '}
+          <a href="/contact" className={link}>contact form</a>. The controller is {COMPANY.legalName},{' '}
           {COMPANY.addressOneLine}. See also our{' '}
           <a href="/privacy" className={link}>Privacy Policy</a>.
         </p>

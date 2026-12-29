@@ -3,11 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import HashAlias from '@/components/HashAlias';
 import SiteFooter from '@/components/SiteFooter';
-import { COMPANY } from '@/lib/company';
 
 const TISONIK_HOTELS_URL = 'https://tisonik.com/hotels';
-const PILOT_MAILTO = `mailto:${COMPANY.email}?subject=${encodeURIComponent('UNIKMO Hospitality: 100-card VIP pilot enquiry')}`;
-const SAMPLE_MAILTO = `mailto:${COMPANY.email}?subject=${encodeURIComponent('UNIKMO Hospitality: request a physical sample')}`;
 
 export const metadata: Metadata = {
   title: 'UNIKMO | A signature keepsake for luxury hospitality',
@@ -55,9 +52,10 @@ export default function HomePage() {
             <a href="#guest-experience" className="hover:text-[#8A6528]">Guest experience</a>
             <a href="#pilot" className="hover:text-[#8A6528]">Pilot pricing</a>
             <a href={TISONIK_HOTELS_URL} className="hover:text-[#8A6528]">Tisonik for hotels</a>
+            <Link href="/airlines" className="hover:text-[#8A6528]">Airlines</Link>
           </nav>
           <Link href="/unlock" className="text-[12px] font-medium text-[#22323A]/80 underline underline-offset-4">Open a memory</Link>
-          <a href={SAMPLE_MAILTO} className="inline-flex min-h-[42px] items-center rounded-md bg-[#22323A] px-4 text-[12px] font-semibold text-white transition hover:bg-[#34464F] sm:px-5">Request sample</a>
+          <Link href="/contact" className="inline-flex min-h-[42px] items-center rounded-md bg-[#22323A] px-4 text-[12px] font-semibold text-white transition hover:bg-[#34464F] sm:px-5">Request sample</Link>
         </div>
       </header>
 
@@ -74,7 +72,7 @@ export default function HomePage() {
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-5">
               <a href="#pilot" className="inline-flex min-h-[50px] items-center justify-center rounded-md bg-[#22323A] px-7 text-[13px] font-semibold text-white hover:bg-[#34464F]">Explore the $850 / 100-card pilot</a>
-              <a href={SAMPLE_MAILTO} className="inline-flex min-h-[44px] items-center text-[13px] font-medium underline decoration-[#8A6528]/60 underline-offset-4">Request a physical sample</a>
+              <Link href="/contact" className="inline-flex min-h-[44px] items-center text-[13px] font-medium underline decoration-[#8A6528]/60 underline-offset-4">Request a physical sample</Link>
             </div>
           </div>
           <figure className="mx-auto w-full max-w-[620px]">
@@ -148,10 +146,10 @@ export default function HomePage() {
             <h2 className="mx-auto mt-4 max-w-[750px] font-serif text-[39px] leading-[1.04] sm:text-[52px]">100 branded cards. $850.</h2>
             <p className="mx-auto mt-5 max-w-[640px] text-[16px] leading-[1.8] text-[#22323A]/75">One-time proposed pilot price: $8.50 per VIP arrival. The package is designed to include custom-branded cards, concierge setup, a reusable property welcome and three-year private media hosting. Artwork, card stock, shipping, capabilities and hosting terms are confirmed in the pilot agreement before any payment.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <a href={PILOT_MAILTO} className="inline-flex min-h-[50px] items-center rounded-md bg-[#22323A] px-7 text-[13px] font-semibold text-white hover:bg-[#34464F]">Enquire about the 100-card pilot</a>
-              <a href={SAMPLE_MAILTO} className="inline-flex min-h-[50px] items-center rounded-md border border-[#22323A]/25 px-7 text-[13px] font-semibold">Request a sample card</a>
+              <Link href="/contact" className="inline-flex min-h-[50px] items-center rounded-md bg-[#22323A] px-7 text-[13px] font-semibold text-white hover:bg-[#34464F]">Enquire about the 100-card pilot</Link>
+              <Link href="/contact" className="inline-flex min-h-[50px] items-center rounded-md border border-[#22323A]/25 px-7 text-[13px] font-semibold">Request a sample card</Link>
             </div>
-            <p className="mt-4 text-[12px] text-[#22323A]/60">No payment required to enquire. {COMPANY.email}</p>
+            <p className="mt-4 text-[12px] text-[#22323A]/60">No payment required to enquire.</p>
           </div>
         </section>
 

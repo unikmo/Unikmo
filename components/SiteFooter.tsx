@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 const legal = [
   { label: 'Contact', href: '/contact' },
+  { label: 'Airlines', href: '/airlines' },
   { label: 'Open a memory', href: '/unlock' },
   { label: 'Customer support', href: '/faq' },
   { label: 'Privacy', href: '/privacy' },

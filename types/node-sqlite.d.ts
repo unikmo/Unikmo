@@ -1,6 +1,8 @@
+// Minimal typings for the built-in node:sqlite module (Node >= 22.13); @types/node v20 lacks them.
+// Shared by the airline-enquiries helper and the partner-portal store.
 declare module 'node:sqlite' {
   export interface StatementResultingChanges {
-    changes: number;
+    changes: number | bigint;
     lastInsertRowid: number | bigint;
   }
 

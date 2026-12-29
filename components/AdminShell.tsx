@@ -15,6 +15,7 @@ const NAV = [
   { href: '/admin/storage', label: 'Storage', icon: StorageIcon },
   { href: '/admin/template-viewer', label: 'Templates', icon: TemplatesIcon },
   { href: '/admin/payments', label: 'Payments', icon: PaymentsIcon },
+  { href: '/admin/airline-enquiries', label: 'Airline enquiries', icon: BuyersIcon },
 ];
 
 const TITLES: Record<string, string> = {
@@ -28,6 +29,7 @@ const TITLES: Record<string, string> = {
   '/admin/storage': 'Storage',
   '/admin/template-viewer': 'Templates',
   '/admin/payments': 'Payments',
+  '/admin/airline-enquiries': 'Airline pilot enquiries',
 };
 
 const STORAGE_COLLAPSED = 'admin-sidebar-collapsed';
@@ -156,6 +158,21 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
+  const [airlineNew, setAirlineNew] = useState(0);
+
+  useEffect(() => {
+    if (isLogin) return;
+    let cancelled = false;
+    fetch('/api/admin/airline-enquiries?count=1', { credentials: 'include', cache: 'no-store' })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!cancelled && d && typeof d.newCount === 'number') setAirlineNew(d.newCount);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [isLogin, pathname]);
 
   useEffect(() => {
     try {
@@ -300,6 +317,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
               >
                 <item.icon className="h-5 w-5 flex-shrink-0" />
                 <span className={desktopRail ? 'lg:sr-only' : ''}>{item.label}</span>
+                {item.href === '/admin/airline-enquiries' && airlineNew > 0 ? (
+                  <span
+                    aria-label={airlineNew + ' new airline pilot enquiries'}
+                    className="ml-auto inline-flex min-w-[20px] items-center justify-center rounded-full bg-[#7A1F1F] px-1.5 text-[11px] font-semibold text-white"
+                  >
+                    {airlineNew}
+                  </span>
+                ) : null}
               </Link>
             );
           })}

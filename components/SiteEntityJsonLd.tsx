@@ -10,7 +10,6 @@ export default function SiteEntityJsonLd() {
         url: 'https://www.unikmo.com/',
         description:
           'UNIKMO creates branded physical keepsakes and personalized guest experiences for luxury hotels and resorts.',
-        email: 'hello@unikmo.com',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Järvevana tee 9',
@@ -21,7 +20,6 @@ export default function SiteEntityJsonLd() {
         },
         contactPoint: {
           '@type': 'ContactPoint',
-          email: 'hello@unikmo.com',
           contactType: 'customer support',
           url: 'https://www.unikmo.com/contact',
           availableLanguage: 'en',
