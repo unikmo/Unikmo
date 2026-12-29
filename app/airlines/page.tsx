@@ -16,14 +16,14 @@ export const metadata: Metadata = {
     title: 'UNIKMO for Airlines | Turn 24-hour delayed baggage into a personal human recovery.',
     description,
     url: 'https://www.unikmo.com/airlines',
-    images: [{ url: '/hotels/hotel-card.webp', alt: 'UNIKMO QR recovery card concept' }],
+    images: [{ url: '/airlines/airline-card.webp', alt: 'UNIKMO A6 airline recovery card' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: ['/hotels/hotel-card.webp'],
+    images: ['/airlines/airline-card.webp'],
   },
 };
 
@@ -78,11 +78,11 @@ export default function AirlinesPage() {
           </div>
           <figure className="mx-auto w-full max-w-[620px]">
             <div className="rounded-[24px] border border-[#22323A]/10 bg-[#F0E8DC] p-4 shadow-[0_24px_65px_rgba(34,50,58,.10)] sm:p-7">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] shadow-[0_18px_32px_rgba(34,50,58,.22)]">
-                <Image src="/hotels/hotel-card.webp" alt="Illustrative UNIKMO QR recovery card concept" fill priority className="object-cover" sizes="(max-width:1023px) 90vw, 560px" />
+              <div className="grid gap-4">
+                <Image src="/airlines/airline-card.webp" alt="Front of the UNIKMO A6 airline card with gold-foil airplane and luggage-tag emblem on midnight navy" width={1480} height={1050} priority className="h-auto w-full rounded-[12px] shadow-[0_18px_32px_rgba(34,50,58,.22)]" sizes="(max-width:1023px) 90vw, 560px" />
+                <Image src="/airlines/airline-card-back.webp" alt="Back of the UNIKMO A6 airline card with gold QR code and personal message panel" width={1480} height={1050} className="h-auto w-full rounded-[12px] shadow-[0_18px_32px_rgba(34,50,58,.22)]" sizes="(max-width:1023px) 90vw, 560px" />
               </div>
             </div>
-            <figcaption className="mt-3 text-center text-[11px] tracking-wide text-[#22323A]/60">Illustrative card concept · Your airline’s identity</figcaption>
           </figure>
         </section>
 
@@ -115,6 +115,7 @@ export default function AirlinesPage() {
           <div className="mx-auto max-w-[960px] rounded-2xl border border-[#22323A]/10 bg-white/45 p-8 text-center sm:p-12">
             <p className="text-[11px] font-semibold uppercase tracking-[.27em] text-[#8A6528]">Pilot offer</p>
             <h2 className="mx-auto mt-4 max-w-[800px] font-serif text-[34px] leading-[1.08] sm:text-[46px]">30-Day Single-Hub Pilot — Test on one arrival hub this month with pre-provisioned digital recovery links and physical QR recovery cards.</h2>
+            <p className="mx-auto mt-5 max-w-[680px] text-[15px] leading-[1.8] text-[#22323A]/75">The 100-card A6 pilot ships with UNIKMO’s standardized luxury navy-and-gold foil layout, personalized with the partner’s name or domain. Custom property or fleet illustrations, bespoke crests, or custom card stocks carry an additional design and print setup fee and require a 500-card minimum order.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a href="#enquiry" className="inline-flex min-h-[50px] items-center rounded-md bg-[#22323A] px-7 text-[13px] font-semibold text-white hover:bg-[#34464F]">Enquire about the pilot</a>
             </div>

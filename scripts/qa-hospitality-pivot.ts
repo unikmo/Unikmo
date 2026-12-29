@@ -27,6 +27,23 @@ async function verify() {
   assert(!home.includes('mailto:'));
   assert(!home.includes('@unikmo.com'));
   assert(!home.includes('Choose Your Card') && !home.includes('TestPage'));
+  assert(home.includes('/hotels/hotel-card.webp'));
+  assert(home.includes('/hotels/hotel-card-back.webp'));
+  assert(home.includes('width={1480}'));
+  assert(home.includes('height={1050}'));
+  assert(!home.includes('Illustrative card concept'));
+  assert(home.includes('standardized luxury navy-and-gold foil layout'));
+  assert(home.includes('500-card minimum order'));
+  const airlines = readFileSync('app/airlines/page.tsx', 'utf8');
+  assert(airlines.includes('/airlines/airline-card.webp'));
+  assert(airlines.includes('/airlines/airline-card-back.webp'));
+  assert(!airlines.includes('/hotels/hotel-card.webp'));
+  assert(!airlines.includes('Illustrative card concept'));
+  assert(airlines.includes('standardized luxury navy-and-gold foil layout'));
+  assert(airlines.includes('500-card minimum order'));
+  for (const asset of ['public/hotels/hotel-card.webp', 'public/hotels/hotel-card-back.webp', 'public/airlines/airline-card.webp', 'public/airlines/airline-card-back.webp', 'scripts/generate-card-artwork.ts']) {
+    assert(existsSync(asset), `Card artwork missing: ${asset}`);
+  }
   assert(!readFileSync('app/sitemap.ts', 'utf8').includes('thoughtful-gifts'));
   console.log('PASS luxury hospitality homepage, temporary marketing redirects, Tisonik and existing customer routes.');
 }

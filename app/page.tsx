@@ -77,11 +77,11 @@ export default function HomePage() {
           </div>
           <figure className="mx-auto w-full max-w-[620px]">
             <div className="rounded-[24px] border border-[#22323A]/10 bg-[#F0E8DC] p-4 shadow-[0_24px_65px_rgba(34,50,58,.10)] sm:p-7">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] shadow-[0_18px_32px_rgba(34,50,58,.22)]">
-                <Image src="/hotels/hotel-card.webp" alt="Illustrative luxury hotel keepsake card with gold artwork on deep teal" fill priority className="object-cover" sizes="(max-width:1023px) 90vw, 560px" />
+              <div className="grid gap-4">
+                <Image src="/hotels/hotel-card.webp" alt="Front of the UNIKMO A6 hotel card with gold-foil archway crest on midnight navy" width={1480} height={1050} priority className="h-auto w-full rounded-[12px] shadow-[0_18px_32px_rgba(34,50,58,.22)]" sizes="(max-width:1023px) 90vw, 560px" />
+                <Image src="/hotels/hotel-card-back.webp" alt="Back of the UNIKMO A6 hotel card with gold QR code and personal message panel" width={1480} height={1050} className="h-auto w-full rounded-[12px] shadow-[0_18px_32px_rgba(34,50,58,.22)]" sizes="(max-width:1023px) 90vw, 560px" />
               </div>
             </div>
-            <figcaption className="mt-3 text-center text-[11px] tracking-wide text-[#22323A]/60">Illustrative card concept · Your property’s identity</figcaption>
           </figure>
         </section>
 
@@ -145,6 +145,7 @@ export default function HomePage() {
             <p className="text-[11px] font-semibold uppercase tracking-[.27em] text-[#8A6528]">The VIP hospitality pilot box</p>
             <h2 className="mx-auto mt-4 max-w-[750px] font-serif text-[39px] leading-[1.04] sm:text-[52px]">100 branded cards. $850.</h2>
             <p className="mx-auto mt-5 max-w-[640px] text-[16px] leading-[1.8] text-[#22323A]/75">One-time proposed pilot price: $8.50 per VIP arrival. The package is designed to include custom-branded cards, concierge setup, a reusable property welcome and three-year private media hosting. Artwork, card stock, shipping, capabilities and hosting terms are confirmed in the pilot agreement before any payment.</p>
+            <p className="mx-auto mt-4 max-w-[640px] text-[15px] leading-[1.8] text-[#22323A]/75">The 100-card A6 pilot ships with UNIKMO’s standardized luxury navy-and-gold foil layout, personalized with the partner’s name or domain. Custom property or fleet illustrations, bespoke crests, or custom card stocks carry an additional design and print setup fee and require a 500-card minimum order.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link href="/contact" className="inline-flex min-h-[50px] items-center rounded-md bg-[#22323A] px-7 text-[13px] font-semibold text-white hover:bg-[#34464F]">Enquire about the 100-card pilot</Link>
               <Link href="/contact" className="inline-flex min-h-[50px] items-center rounded-md border border-[#22323A]/25 px-7 text-[13px] font-semibold">Request a sample card</Link>
