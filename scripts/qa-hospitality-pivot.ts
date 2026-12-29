@@ -12,7 +12,7 @@ async function verify() {
     assert.equal(rule.destination, '/');
     assert.equal(rule.permanent, false);
   }
-  for (const preserved of ['app/unlock/page.tsx', 'app/upload/page.tsx', 'app/hotel/[code]/page.tsx', 'app/checkout/success/page.tsx', 'app/api/webhooks/stripe/route.ts', 'app/api/checkout/route.ts', 'app/api/hotel-cards/[code]/route.ts']) {
+  for (const preserved of ['app/unlock/page.tsx', 'app/upload/page.tsx', 'app/hotel/[code]/page.tsx', 'app/checkout/success/page.tsx', 'app/api/webhooks/stripe/route.ts', 'app/api/checkout/route.ts', 'app/api/hotel-cards/[code]/route.ts', 'app/r/[token]/page.tsx', 'app/partner/page.tsx', 'app/admin/partners/page.tsx']) {
     assert(existsSync(preserved), `Customer/guest route missing: ${preserved}`);
   }
   const home = readFileSync('app/page.tsx', 'utf8');

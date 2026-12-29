@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const privateRoutes = ['/admin', '/api', '/unlock', '/upload'];
+const privateRoutes = ['/admin', '/api', '/unlock', '/upload', '/partner', '/r/'];
 
 export default function robots(): MetadataRoute.Robots {
   return {
