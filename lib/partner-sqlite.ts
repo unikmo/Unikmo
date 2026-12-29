@@ -1,13 +1,15 @@
 import { mkdirSync } from 'node:fs';
-import { dirname } from 'node:path';
+import { dirname, join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 
 /**
  * Standalone SQLite helper for the partner portal.
- * Distinct from the (uncommitted) airline-enquiries database file.
+ * Distinct from the airline-enquiries database file.
+ * Default directory is outside the web root and writable under ProtectSystem=strict.
  */
-export const DEFAULT_PARTNER_SQLITE_PATH =
-  '/home/unikmoadmin/.local/share/unikmo/privatemedia/partner-portal.sqlite';
+export const DEFAULT_PARTNER_DATA_DIR =
+  '/home/unikmoadmin/.local/share/unikmo/privatemedia';
+export const DEFAULT_PARTNER_SQLITE_PATH = join(DEFAULT_PARTNER_DATA_DIR, 'partner-portal.sqlite');
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS partners (
@@ -87,9 +89,15 @@ function cache(): SqliteCache {
   return globalCache.__unikmoPartnerSqlite;
 }
 
+export function partnerDataDir(): string {
+  const configured = process.env.UNIKMO_PARTNER_DATA_DIR?.trim();
+  return configured || DEFAULT_PARTNER_DATA_DIR;
+}
+
 export function partnerSqlitePath(): string {
-  const configured = process.env.UNIKMO_SQLITE_PATH?.trim();
-  return configured || DEFAULT_PARTNER_SQLITE_PATH;
+  const fileOverride = process.env.UNIKMO_SQLITE_PATH?.trim();
+  if (fileOverride) return fileOverride;
+  return join(partnerDataDir(), 'partner-portal.sqlite');
 }
 
 export function getPartnerDb(): DatabaseSync {

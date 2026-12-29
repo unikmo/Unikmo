@@ -4,7 +4,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import robots from '../app/robots';
-import { closePartnerDb } from '../lib/partner-sqlite';
+import { closePartnerDb, partnerSqlitePath } from '../lib/partner-sqlite';
+import {
+  airlineDbPath,
+  countNewAirlineEnquiries,
+  insertAirlineEnquiry,
+  listAirlineEnquiries,
+} from '../lib/airline-enquiries-db';
 import {
   activatePhysicalCard,
   assignCredits,
@@ -27,7 +33,9 @@ import { isNoIndexPath, NOINDEX_ROBOTS } from '../lib/partner-http';
 import { parseSafeHttpUrl, isObviousBot } from '../lib/partner-validate';
 
 const dir = mkdtempSync(join(tmpdir(), 'unikmo-partner-'));
-process.env.UNIKMO_SQLITE_PATH = join(dir, 'partner-portal.sqlite');
+process.env.UNIKMO_PARTNER_DATA_DIR = dir;
+delete process.env.UNIKMO_SQLITE_PATH;
+process.env.UNIKMO_AIRLINES_DB_PATH = join(dir, 'airline-enquiries.sqlite');
 process.env.UNIKMO_PUBLIC_ORIGIN = 'https://unikmo.com';
 
 function sequentialLooking(token: string): boolean {
@@ -207,6 +215,21 @@ async function verify() {
   }
   assert.equal(isNoIndexPath('/'), false);
   assert.equal(isNoIndexPath('/hotels'), false);
+
+  assert.equal(partnerSqlitePath(), join(dir, 'partner-portal.sqlite'));
+  assert.equal(airlineDbPath(), join(dir, 'airline-enquiries.sqlite'));
+  const enquiryId = insertAirlineEnquiry({
+    name: 'Alex',
+    airline: 'Example Air',
+    role: 'Ops',
+    email: 'alex@example.com',
+    hub: 'FRA',
+    message: 'Pilot enquiry',
+  });
+  assert.equal(enquiryId > 0, true);
+  assert.equal(countNewAirlineEnquiries() >= 1, true);
+  assert.equal(listAirlineEnquiries()[0]?.airline, 'Example Air');
+  assert.equal(getPartner(hotel.id)?.name, 'Hotel Adlon');
 
   console.log('PASS partner portal tokens, credits, batches, isolation, magic links, robots, and noindex headers.');
 }

@@ -19,11 +19,13 @@ Existing `/hotel/<accessToken>` Tisonik hotel-card routes are unchanged.
 Add these to the systemd unit or the app environment file used by `unikmo-vps.service`:
 
 ```
-UNIKMO_SQLITE_PATH=/home/unikmoadmin/.local/share/unikmo/privatemedia/partner-portal.sqlite
+UNIKMO_PARTNER_DATA_DIR=/home/unikmoadmin/.local/share/unikmo/privatemedia
 UNIKMO_PUBLIC_ORIGIN=https://unikmo.com
 ```
 
-`UNIKMO_SQLITE_PATH` is optional. If unset, the app uses the path above.
+`UNIKMO_PARTNER_DATA_DIR` is optional. If unset, the app uses the directory above and stores `partner-portal.sqlite` there.
+
+`UNIKMO_SQLITE_PATH` remains a backward-compatible full-file override. If set, it wins over `UNIKMO_PARTNER_DATA_DIR`.
 
 `UNIKMO_PUBLIC_ORIGIN` is optional. If unset, the app uses `BASE_URL`, then `https://unikmo.com`.
 
@@ -33,7 +35,7 @@ Keep existing `JWT_SECRET`, `MONGODB_URI`, and other production variables. Partn
 
 - File: `partner-portal.sqlite` (plus `-wal` / `-shm` while the process is running)
 - Directory must be writable by the service user. Production already allows `~/.local/share/unikmo/privatemedia` under `ProtectSystem=strict`.
-- Do not reuse `airline-enquiries.sqlite`. That file belongs to a separate, uncommitted airlines enquiry store.
+- Do not reuse `airline-enquiries.sqlite`. That file belongs to the separate airlines enquiry store.
 - The app creates the directory and schema on first use (`CREATE TABLE IF NOT EXISTS`).
 - Suggested permissions after first start:
 
@@ -75,7 +77,7 @@ rsync -a .next/static /path/to/unikmo-app/.next/static
 rsync -a public /path/to/unikmo-app/public
 ```
 
-4. Confirm `UNIKMO_SQLITE_PATH` is set for `unikmo-vps.service`, then restart:
+4. Confirm `UNIKMO_PARTNER_DATA_DIR` is set for `unikmo-vps.service`, then restart:
 
 ```
 sudo systemctl restart unikmo-vps
