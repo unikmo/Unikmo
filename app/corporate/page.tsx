@@ -2,9 +2,6 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import SiteFooter from '@/components/SiteFooter';
-import { COMPANY } from '@/lib/company';
-
-const CONTACT_MAILTO = `mailto:${COMPANY.email}?subject=${encodeURIComponent('UNIKMO for organizations')}`;
 
 export const metadata: Metadata = {
   title: 'UNIKMO for Organizations | Recognition Presented as a Private Message',
@@ -157,12 +154,12 @@ export default function CorporatePage() {
               To discuss your requirements, write to us and we will reply by email. Organizational orders are governed by our Terms together with the written order confirmation; where they differ, the order confirmation applies.
             </p>
             <p className="mt-6">
-              <a
-                href={CONTACT_MAILTO}
+              <Link
+                href="/contact"
                 className={`inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#22323A] px-8 text-[15px] font-medium text-white transition hover:bg-[#2F4550] ${focusRing}`}
               >
-                {COMPANY.email}
-              </a>
+                Contact us
+              </Link>
             </p>
           </div>
         </section>

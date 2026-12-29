@@ -19,11 +19,8 @@ export default function TermsPage() {
     >
       <LegalSection heading="1. Who you are contracting with">
         <p>
-          UNIKMO is a product of {COMPANY.legalName}, {COMPANY.addressOneLine}. You can reach us at{' '}
-          <a href={`mailto:${COMPANY.email}`} className="underline decoration-[#B38846]/50 underline-offset-4 hover:text-[#B38846]">
-            {COMPANY.email}
-          </a>{' '}
-          or through the <a href="/contact" className="underline decoration-[#B38846]/50 underline-offset-4 hover:text-[#B38846]">contact form</a>.
+          UNIKMO is a product of {COMPANY.legalName}, {COMPANY.addressOneLine}. You can reach us through the{' '}
+          <a href="/contact" className="underline decoration-[#B38846]/50 underline-offset-4 hover:text-[#B38846]">contact form</a>.
         </p>
       </LegalSection>
 

@@ -22,6 +22,10 @@ async function verify() {
   assert(home.includes('https://tisonik.com/hotels'));
   assert(home.includes('href="/unlock"'));
   assert(home.includes('Request a physical sample'));
+  assert(home.includes('href="/contact"'));
+  assert(home.includes('No payment required to enquire.'));
+  assert(!home.includes('mailto:'));
+  assert(!home.includes('@unikmo.com'));
   assert(!home.includes('Choose Your Card') && !home.includes('TestPage'));
   assert(!readFileSync('app/sitemap.ts', 'utf8').includes('thoughtful-gifts'));
   console.log('PASS luxury hospitality homepage, temporary marketing redirects, Tisonik and existing customer routes.');
