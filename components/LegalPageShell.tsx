@@ -33,6 +33,7 @@ export default function LegalPageShell({
           <nav className="ml-auto hidden items-center gap-7 text-[11px] text-[#22323A]/65 md:flex">
             <Link href="/#how" className="hover:text-[#B38846]">The experience</Link>
             <Link href="/faq" className="hover:text-[#B38846]">Customer support</Link>
+            <Link href="/airlines" className="hover:text-[#B38846]">Airlines</Link>
             <Link href="/contact" className="hover:text-[#B38846]">Contact</Link>
           </nav>
         </div>

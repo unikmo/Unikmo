@@ -7,17 +7,17 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        allow: ['/', '/airlines'],
         disallow: privateRoutes,
       },
       {
         userAgent: 'OAI-SearchBot',
-        allow: '/',
+        allow: ['/', '/airlines'],
         disallow: privateRoutes,
       },
       {
         userAgent: 'PerplexityBot',
-        allow: '/',
+        allow: ['/', '/airlines'],
         disallow: privateRoutes,
       },
     ],
