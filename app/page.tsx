@@ -51,7 +51,6 @@ export default function HomePage() {
             <a href="#how" className="hover:text-[#8A6528]">How it works</a>
             <a href="#guest-experience" className="hover:text-[#8A6528]">Guest experience</a>
             <a href="#pilot" className="hover:text-[#8A6528]">Pilot pricing</a>
-            <a href={TISONIK_HOTELS_URL} className="hover:text-[#8A6528]">Tisonik for hotels</a>
             <Link href="/airlines" className="hover:text-[#8A6528]">Airlines</Link>
           </nav>
           <Link href="/unlock" className="text-[12px] font-medium text-[#22323A]/80 underline underline-offset-4">Open a memory</Link>

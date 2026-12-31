@@ -20,6 +20,8 @@ async function verify() {
   assert(home.includes('100 branded cards. $850.'));
   assert(home.includes('Three-year private archive'));
   assert(home.includes('https://tisonik.com/hotels'));
+  assert(!/<nav\b[^>]*>[\s\S]*?Tisonik for hotels[\s\S]*?<\/nav>/i.test(home), 'Tisonik must not appear in the navigation');
+  assert(home.includes('Explore Tisonik for hotels'), 'Preserve the intended partnership link');
   assert(home.includes('href="/unlock"'));
   assert(home.includes('Request a physical sample'));
   assert(home.includes('href="/contact"'));
