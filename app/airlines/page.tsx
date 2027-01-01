@@ -6,7 +6,7 @@ import AirlinePilotForm from '@/components/AirlinePilotForm';
 
 const title = 'UNIKMO for Airlines | Personal human recovery for delayed baggage';
 const description =
-  'Turn 24-hour delayed baggage into a personal human recovery: a 15-second personalized recovery video delivered by SMS/email when a bag is located, paired with a physical UNIKMO QR card.';
+  'Turn 24-hour delayed baggage into a personal human recovery: a 15-second personalized recovery video delivered by SMS/email when a bag is located, paired with a physical UNIKMO QR card included with the delivered baggage or mailed directly to the passenger\'s home address.';
 
 export const metadata: Metadata = {
   title,
@@ -38,7 +38,7 @@ const steps = [
   },
   {
     label: '03 / Delight',
-    copy: 'Tuck physical QR recovery card inside the returned bag (tactile keepsake that turns a frustrating trip into a memorable brand moment).',
+    copy: 'Include the physical UNIKMO recovery card with the delivered baggage, or mail it directly to the passenger\'s home address, alongside the instant digital video link.',
   },
 ];
 
@@ -69,7 +69,7 @@ export default function AirlinesPage() {
               Turn 24-hour delayed baggage into a personal human recovery.
             </h1>
             <p className="mt-7 max-w-[520px] text-[16px] leading-[1.8] text-[#22323A]/75 sm:text-[18px]">
-              Replace cold automated PIR tracking emails with a 15-second personalized recovery video—delivered by SMS/email the moment a bag is located, paired with a physical UNIKMO QR card tucked into the returned bag.
+              Replace cold automated PIR tracking emails with a 15-second personalized recovery video, delivered by SMS or email the moment a bag is located. The physical UNIKMO recovery card can be included with the delivered baggage or mailed directly to the passenger&apos;s home address.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-5">
               <a href="#enquiry" className="inline-flex min-h-[50px] items-center justify-center rounded-md bg-[#22323A] px-7 text-[13px] font-semibold text-white hover:bg-[#34464F]">Request the 30-day single-hub pilot</a>
@@ -91,7 +91,7 @@ export default function AirlinesPage() {
             {[
               ['15-second recovery video', 'A personal message that greets the passenger by first name.'],
               ['SMS/email delivery', 'Sent the moment a bag is located, with status and delivery window.'],
-              ['Physical QR card', 'A tactile keepsake tucked into the returned bag.'],
+              ['Physical QR card', 'Included with the delivered baggage or mailed directly to the passenger\'s home address.'],
             ].map(([t, copy]) => <div key={t}><p className="font-serif text-[25px] leading-tight">{t}</p><p className="mt-2 text-[13px] leading-relaxed text-[#FCF9F4]/75">{copy}</p></div>)}
           </div>
         </section>

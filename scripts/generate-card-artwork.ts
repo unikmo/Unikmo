@@ -156,8 +156,6 @@ async function main() {
   const outputs: Array<[string, string]> = [
     [frontSvg('hotel'), join(root, 'public/hotels/hotel-card.webp')],
     [backSvg('hotel'), join(root, 'public/hotels/hotel-card-back.webp')],
-    [frontSvg('airline'), join(root, 'public/airlines/airline-card.webp')],
-    [backSvg('airline'), join(root, 'public/airlines/airline-card-back.webp')],
   ];
   for (const [svg, path] of outputs) {
     if (/TREE PLANTED|PlanetHike|heart/i.test(svg)) {
@@ -169,6 +167,8 @@ async function main() {
     await writeWebp(svg, path);
     console.log('wrote', path);
   }
+  const { generateAirlineCardPhotos } = await import('./generate-airline-card-photos');
+  await generateAirlineCardPhotos(root);
 }
 
 main().catch((error) => {

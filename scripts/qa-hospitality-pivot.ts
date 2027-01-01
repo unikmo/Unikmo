@@ -43,6 +43,10 @@ async function verify() {
   assert(!airlines.includes('Illustrative card concept'));
   assert(airlines.includes('standardized luxury navy-and-gold foil layout'));
   assert(airlines.includes('500-card minimum order'));
+  assert(airlines.includes('included with the delivered baggage or mailed directly to the passenger'));
+  assert(airlines.includes('alongside the instant digital video link'));
+  assert(!airlines.includes('tucked into the returned bag'));
+  assert(!airlines.includes('Tuck physical QR recovery card'));
   for (const asset of ['public/hotels/hotel-card.webp', 'public/hotels/hotel-card-back.webp', 'public/airlines/airline-card.webp', 'public/airlines/airline-card-back.webp', 'scripts/generate-card-artwork.ts']) {
     assert(existsSync(asset), `Card artwork missing: ${asset}`);
   }
