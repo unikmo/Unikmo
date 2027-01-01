@@ -7,11 +7,11 @@ import SiteEntityJsonLd from "@/components/SiteEntityJsonLd";
 // Initialize admin user on app startup
 import "@/lib/init-admin";
 
-const siteTitle = "UNIKMO | Turn a Precious Memory Into a Lasting Gift";
+const siteTitle = "UNIKMO | A signature keepsake for luxury hospitality";
 const siteDescription =
-  "Create a private video, voice note, photo, or written message and connect it to a physical UNIKMO card someone can keep and revisit. No app, login, or ads.";
+  "A branded hotel card connects a personal welcome to a private digital keepsake of the stay. For luxury hotels and resorts.";
 const twitterDescription =
-  "Turn a private video, voice note, photo, or message into a physical gift someone can revisit.";
+  "A signature keepsake for luxury hospitality.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.unikmo.com"),
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     type: "website",
     url: "https://www.unikmo.com/",
     siteName: "UNIKMO",
-    images: ["https://www.unikmo.com/og-image.jpg"],
+    images: ["https://www.unikmo.com/hotels/hotel-card.webp"],
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: twitterDescription,
-    images: ["https://www.unikmo.com/og-image.jpg"],
+    images: ["https://www.unikmo.com/hotels/hotel-card.webp"],
   },
 };
 

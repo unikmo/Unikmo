@@ -1,9 +1,10 @@
 import Link from 'next/link';
-import SocialLinks from '@/components/SocialLinks';
 
 const legal = [
   { label: 'Contact', href: '/contact' },
-  { label: 'Hotels & Cruises', href: '/hotels' },
+  { label: 'Airlines', href: '/airlines' },
+  { label: 'Open a memory', href: '/unlock' },
+  { label: 'Customer support', href: '/faq' },
   { label: 'Privacy', href: '/privacy' },
   { label: 'Cookies', href: '/cookies' },
   { label: 'Terms', href: '/terms' },
@@ -30,8 +31,6 @@ export default function SiteFooter() {
                 {item.label}
               </Link>
             ))}
-            <span aria-hidden="true" className="text-[#22323A]/20">|</span>
-            <SocialLinks />
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ type BuildArgs = {
   deliveryType?: DeliveryType;
 };
 
-export const MOMENT_CODES_EMAIL_SUBJECT = 'Your UNIKMO keepsake is ready to fill with memories';
+export const MOMENT_CODES_EMAIL_SUBJECT = 'Your UNIKMO Moment Key is ready';
 
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -19,9 +19,9 @@ const escapeHtml = (value: string) =>
 
 function openingCopy(count: number): string {
   if (count === 1) {
-    return 'Thank you for choosing UNIKMO. Your Moment Key is ready — now comes the best part: filling it with the photos, videos, and words you never want someone to forget. Whenever they open it, they\'ll feel that moment all over again.';
+    return 'Your Moment Key is ready. Add the photos, video, or note, then share the key.';
   }
-  return 'Thank you for choosing UNIKMO. Your Moment Keys are ready — now comes the best part: filling them with the photos, videos, and words you never want someone to forget. Whenever they open one, they\'ll feel that moment all over again.';
+  return 'Your Moment Keys are ready. Add the photos, video, or note, then share each key.';
 }
 
 function stepCopy(count: number): { lead: string; body: string }[] {
@@ -29,16 +29,16 @@ function stepCopy(count: number): { lead: string; body: string }[] {
   const write = count === 1 ? 'the key' : 'each key';
   return [
     {
-      lead: '1. Make it theirs.',
-      body: `Open the Personalize link next to ${beside} and add the photos, videos, or note that capture your story.`,
+      lead: '1. Personalize.',
+      body: `Open the link next to ${beside} and add the media or note.`,
     },
     {
-      lead: '2. Hand it over.',
-      body: `Write ${write} on your keepsake card (or share it privately) so they can unlock it at unikmo.com/unlock.`,
+      lead: '2. Share the key.',
+      body: `Write ${write} on the card, or send it privately, then open unikmo.com/unlock.`,
     },
     {
-      lead: '3. Keep the magic safe.',
-      body: 'Hold onto any unused keys until you\'re ready to gift them.',
+      lead: '3. Keep unused keys.',
+      body: 'Hold unused keys until you gift them.',
     },
   ];
 }
@@ -47,14 +47,14 @@ function fulfillmentCopy(count: number, deliveryType?: DeliveryType): string {
   const physical = deliveryType === 'physical' || deliveryType === 'split';
   if (physical) {
     if (count === 1) {
-      return 'Your Moment Key is ready to personalize right now, and your physical keepsake card is on its way separately.';
+      return 'Personalize the key now. The physical card ships separately.';
     }
-    return 'Your Moment Keys are ready to personalize right now, and your physical keepsake cards are on their way separately.';
+    return 'Personalize the keys now. The physical cards ship separately.';
   }
   if (count === 1) {
-    return 'Your Moment Key is ready to personalize right now — share it digitally whenever you\'re ready to give it.';
+    return 'Personalize the key now and share it digitally when ready.';
   }
-  return 'Your Moment Keys are ready to personalize right now — share them digitally whenever you\'re ready to give them.';
+  return 'Personalize the keys now and share them digitally when ready.';
 }
 
 export function buildMomentCodesEmailHtml({ codes, orderId, baseUrl, deliveryType }: BuildArgs): { html: string; text: string } {
@@ -99,7 +99,7 @@ export function buildMomentCodesEmailHtml({ codes, orderId, baseUrl, deliveryTyp
     <div style="font:10px Arial,sans-serif;letter-spacing:2.4px;color:#927b60;margin-top:9px">A MOMENT WORTH KEEPING</div>
   </td></tr>
   <tr><td style="padding:28px 28px 8px">
-    <h1 style="font:normal 28px Georgia,'Times New Roman',serif;line-height:1.3;margin:0 0 14px;color:#23313a">Something meaningful starts here.</h1>
+    <h1 style="font:normal 28px Georgia,'Times New Roman',serif;line-height:1.3;margin:0 0 14px;color:#23313a">Your Moment Key is ready.</h1>
     <p style="font:15px/1.75 Arial,sans-serif;color:#3d4548;margin:0 0 16px">${escapeHtml(opening)}</p>
     <p style="font:11px Arial,sans-serif;letter-spacing:.4px;color:#897e70;margin:0 0 18px">ORDER #${safeOrder}</p>
     <img src="${origin}/card-back.png" alt="UNIKMO keepsake card with a space to write your Moment Key" width="520" style="display:block;width:100%;max-width:520px;height:auto;border:0;border-radius:8px">
@@ -124,7 +124,7 @@ export function buildMomentCodesEmailHtml({ codes, orderId, baseUrl, deliveryTyp
   }).join('\n');
 
   const text = [
-    'Something meaningful starts here.',
+    'Your Moment Key is ready.',
     '',
     opening,
     '',

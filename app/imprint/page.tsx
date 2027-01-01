@@ -16,9 +16,9 @@ const rows: Array<[string, React.ReactNode]> = [
   ['Registration number', COMPANY.filingId],
   ['Registered address', COMPANY.addressOneLine],
   [
-    'Email',
-    <a key="e" href={`mailto:${COMPANY.email}`} className="underline decoration-[#B38846]/50 underline-offset-4 hover:text-[#B38846]">
-      {COMPANY.email}
+    'Contact',
+    <a key="e" href="/contact" className="underline decoration-[#B38846]/50 underline-offset-4 hover:text-[#B38846]">
+      Contact form
     </a>,
   ],
 ];
@@ -27,7 +27,7 @@ export default function LegalNoticePage() {
   return (
     <LegalPageShell
       title="Legal Notice"
-      intro={`UNIKMO is a product of ${COMPANY.legalName}, an Estonian private limited company. This page also serves as the imprint (Impressum) for visitors in the EU/EEA.`}
+      intro="Company details and the EU imprint for this site."
     >
       <LegalSection heading="Company information">
         <dl className="divide-y divide-[#22323A]/[0.08] border-y border-[#22323A]/[0.08]">
@@ -39,18 +39,16 @@ export default function LegalNoticePage() {
           ))}
         </dl>
         <p className="text-[13px] text-[#22323A]/70">
-          For all enquiries — orders, a lost access code, Curated UNIKMO, press, or a data request — email{' '}
-          <a href={`mailto:${COMPANY.email}`} className="underline decoration-[#B38846]/50 underline-offset-4 hover:text-[#B38846]">
-            {COMPANY.email}
-          </a>{' '}
-          or use the <a href="/contact" className="underline decoration-[#B38846]/50 underline-offset-4 hover:text-[#B38846]">contact form</a>.
+          For all enquiries — orders, a lost access code, Curated UNIKMO, press, or a data request — use the{' '}
+          <a href="/contact" className="underline decoration-[#B38846]/50 underline-offset-4 hover:text-[#B38846]">contact form</a>.
         </p>
       </LegalSection>
 
       <LegalSection heading="EU/EEA online dispute resolution">
         <p>
           We are not obliged and not willing to take part in dispute resolution proceedings before a consumer
-          arbitration board. Please contact us first at {COMPANY.email}.
+          arbitration board. Please contact us first through the{' '}
+          <a href="/contact" className="underline decoration-[#B38846]/50 underline-offset-4 hover:text-[#B38846]">contact form</a>.
         </p>
       </LegalSection>
 

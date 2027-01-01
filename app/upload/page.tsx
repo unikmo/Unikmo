@@ -557,10 +557,10 @@ function UploadPageContent() {
               <path d="M16 16v27m0-17h7m-7 8h5m-5 9h5" />
             </svg>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-semibold text-[#22323A] mb-2 font-serif">
+          <h1 data-editorial="headline" className="text-3xl sm:text-4xl font-semibold text-[#22323A] mb-2 font-serif">
             Upload your moment
           </h1>
-          <p className="text-[#22323A]/65 mb-8">Share your special moment with a secure code</p>
+          <p data-editorial="subhead" className="text-[#22323A]/65 mb-8">Add media with your Moment Key.</p>
 
           {/* Code Input */}
           <div className="mb-8">

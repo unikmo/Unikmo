@@ -1,23 +1,23 @@
 import type { MetadataRoute } from 'next';
 
-const privateRoutes = ['/admin', '/api', '/unlock', '/upload'];
+const privateRoutes = ['/admin', '/api', '/unlock', '/upload', '/partner', '/r/'];
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
+        allow: ['/', '/airlines'],
         disallow: privateRoutes,
       },
       {
         userAgent: 'OAI-SearchBot',
-        allow: '/',
+        allow: ['/', '/airlines'],
         disallow: privateRoutes,
       },
       {
         userAgent: 'PerplexityBot',
-        allow: '/',
+        allow: ['/', '/airlines'],
         disallow: privateRoutes,
       },
     ],

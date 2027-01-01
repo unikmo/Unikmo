@@ -39,7 +39,7 @@ export default function CookiePolicyPage() {
   return (
     <LegalPageShell
       title="Cookie Policy"
-      intro="This policy explains the cookies and similar technologies used on unikmo.com, why we use them, and how you can control them. It should be read alongside our Privacy Policy."
+      intro="Which cookies this site uses, why, and how you can control them."
       updated="November 2026"
     >
       <LegalSection heading="1. What cookies are">
@@ -139,8 +139,8 @@ export default function CookiePolicyPage() {
 
       <LegalSection heading="6. Contact">
         <p>
-          Questions about this policy: email{' '}
-          <a href={`mailto:${COMPANY.email}`} className={link}>{COMPANY.email}</a>. The controller is {COMPANY.legalName},{' '}
+          Questions about this policy: use the{' '}
+          <a href="/contact" className={link}>contact form</a>. The controller is {COMPANY.legalName},{' '}
           {COMPANY.addressOneLine}. See also our{' '}
           <a href="/privacy" className={link}>Privacy Policy</a>.
         </p>

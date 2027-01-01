@@ -3,6 +3,7 @@ import type Stripe from 'stripe';
 import connectDB from '@/lib/db';
 import { getStripe } from '@/lib/stripe';
 import { processPaidOrderAndGenerateCodes } from '@/lib/order-processing';
+import { notifyAdmin } from '@/lib/mailer';
 import type { DeliveryType, Quantity } from '@/lib/code-generator';
 
 export const runtime = 'nodejs';
@@ -35,6 +36,18 @@ export async function POST(request: NextRequest) {
   if (![1, 4, 7].includes(momentQuantity) || !['digital', 'physical', 'split'].includes(deliveryType)) {
     return NextResponse.json({ error: 'Invalid checkout metadata' }, { status: 400 });
   }
+
+  notifyAdmin({
+    eventType: 'CheckoutPaid',
+    userName: session.customer_details?.name || email,
+    userEmail: email,
+    details: {
+      Session: session.id,
+      Amount: String((session.amount_total || 0) / 100),
+      Currency: (session.currency || 'usd').toUpperCase(),
+    },
+    actionTaken: 'Accepted the paid checkout and started order fulfilment.',
+  });
 
   await connectDB();
   await processPaidOrderAndGenerateCodes({

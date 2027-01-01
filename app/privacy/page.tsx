@@ -16,14 +16,13 @@ export default function PrivacyPage() {
   return (
     <LegalPageShell
       title="Privacy Policy"
-      intro={`UNIKMO is operated by ${COMPANY.legalName}, an Estonian private limited company ("UNIKMO", "we", "us"). This policy explains what personal information we handle and the choices you have. It applies to unikmo.com and the connected upload and unlock pages.`}
+      intro="How UNIKMO handles personal information on this site, and the choices you have."
       updated="December 2026"
     >
       <LegalSection heading="1. Who is responsible">
         <p>
           The controller / business responsible for your personal information is {COMPANY.legalName},{' '}
-          {COMPANY.addressOneLine}. Contact:{' '}
-          <a href={`mailto:${COMPANY.email}`} className={link}>{COMPANY.email}</a> or the{' '}
+          {COMPANY.addressOneLine}. Contact us through the{' '}
           <a href="/contact" className={link}>contact form</a>.
         </p>
       </LegalSection>
@@ -118,7 +117,7 @@ export default function PrivacyPage() {
           <li>withdraw consent at any time (without affecting prior processing).</li>
         </ul>
         <p>
-          To exercise these rights, email <a href={`mailto:${COMPANY.email}`} className={link}>{COMPANY.email}</a>. You
+          To exercise these rights, use the <a href="/contact" className={link}>contact form</a>. You
           also have the right to lodge a complaint with your local data protection authority.
         </p>
       </LegalSection>
@@ -131,8 +130,8 @@ export default function PrivacyPage() {
         </p>
         <p>
           We do not &ldquo;sell&rdquo; personal information and do not &ldquo;share&rdquo; it for cross-context behavioral
-          advertising as those terms are defined under California law. To make a request, email{' '}
-          <a href={`mailto:${COMPANY.email}`} className={link}>{COMPANY.email}</a>. We will verify your request using the
+          advertising as those terms are defined under California law. To make a request, use the{' '}
+          <a href="/contact" className={link}>contact form</a>. We will verify your request using the
           email associated with your order.
         </p>
       </LegalSection>
