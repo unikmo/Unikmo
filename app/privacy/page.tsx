@@ -16,7 +16,7 @@ export default function PrivacyPage() {
   return (
     <LegalPageShell
       title="Privacy Policy"
-      intro={`UNIKMO is operated by ${COMPANY.legalName}, an Estonian private limited company ("UNIKMO", "we", "us"). This policy explains what personal information we handle and the choices you have. It applies to unikmo.com and the connected upload and unlock pages.`}
+      intro="How UNIKMO handles personal information on this site, and the choices you have."
       updated="December 2026"
     >
       <LegalSection heading="1. Who is responsible">

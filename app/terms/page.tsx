@@ -13,8 +13,8 @@ const bullet = 'list-disc space-y-1 pl-5 marker:text-[#B38846]/60';
 export default function TermsPage() {
   return (
     <LegalPageShell
-      title="Terms &amp; Conditions"
-      intro={`These Terms are a contract between you and ${COMPANY.legalName}, an Estonian private limited company that operates UNIKMO ("UNIKMO", "we", "us"). By purchasing or using UNIKMO you agree to them.`}
+      title="Terms and Conditions"
+      intro="The contract for buying and using UNIKMO cards, codes, and Moments."
       updated="December 2026"
     >
       <LegalSection heading="1. Who you are contracting with">

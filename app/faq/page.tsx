@@ -51,9 +51,9 @@ export default function FaqPage() {
         <section className="px-5 pb-12 pt-12 text-center sm:px-8 sm:pb-16 sm:pt-16">
           <div className="mx-auto max-w-[820px]">
             <p className="text-[12px] font-semibold uppercase tracking-[0.3em] text-[#B38846]">Customer support</p>
-            <h1 className="mt-4 font-serif text-[36px] leading-[1.04] tracking-[-0.025em] sm:text-[46px]">Your memories, still yours.</h1>
-            <p className="mx-auto mt-5 max-w-[700px] text-[15px] leading-[1.7] text-[#22323A]/68 sm:text-[16px]">
-              <strong className="font-semibold text-[#22323A]">A physical card that unlocks your private video, voice note, photo or message.</strong> Here is how to access and receive support for existing cards.
+            <h1 data-editorial="headline" className="mt-4 font-serif text-[36px] leading-[1.04] tracking-[-0.025em] sm:text-[46px]">Your memories, still yours.</h1>
+            <p data-editorial="subhead" className="mx-auto mt-5 max-w-[700px] text-[15px] leading-[1.7] text-[#22323A]/68 sm:text-[16px]">
+              How to open an existing card and get support.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
               <Link href="/unlock" className="inline-flex min-h-[48px] items-center justify-center rounded-lg bg-[#B38846] px-7 text-[12px] font-medium text-white transition hover:bg-[#9F783D]">Open a memory</Link>

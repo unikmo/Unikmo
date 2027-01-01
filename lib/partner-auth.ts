@@ -1,7 +1,7 @@
 import { cookies } from 'next/headers';
 import { NextRequest } from 'next/server';
 import { verifyToken } from './auth';
-import { destroySession, getPartnerBySession, type PartnerRecord } from './partner-store';
+import { assertPartnerVerified, destroySession, getPartnerBySession, type PartnerRecord } from './partner-store';
 import { PartnerAuthError } from './partner-validate';
 
 export const PARTNER_SESSION_COOKIE = 'partner-session';
@@ -28,6 +28,12 @@ export function partnerFromRequest(request: NextRequest): PartnerRecord {
   const session = request.cookies.get(PARTNER_SESSION_COOKIE)?.value;
   const partner = getPartnerBySession(session);
   if (!partner) throw new PartnerAuthError('Unauthorized');
+  return partner;
+}
+
+export function verifiedPartnerFromRequest(request: NextRequest): PartnerRecord {
+  const partner = partnerFromRequest(request);
+  assertPartnerVerified(partner);
   return partner;
 }
 

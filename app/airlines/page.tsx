@@ -30,15 +30,15 @@ export const metadata: Metadata = {
 const steps = [
   {
     label: '01 / Trigger',
-    copy: 'Trigger on delay or courier dispatch (via lightweight webhook, CSV, or /partner portal—zero core PSS/DCS overhaul).',
+    copy: 'Start on delay or courier dispatch by webhook, CSV, or the partner portal.',
   },
   {
     label: '02 / Recover',
-    copy: 'Send instant personalized video + goodwill voucher (greets passenger by first name, confirms bag status/delivery window).',
+    copy: 'Send a video that greets the passenger and confirms bag status.',
   },
   {
-    label: '03 / Delight',
-    copy: 'Include the physical UNIKMO recovery card with the delivered baggage, or mail it directly to the passenger\'s home address, alongside the instant digital video link.',
+    label: '03 / Deliver',
+    copy: 'The card is included with the delivered baggage or mailed directly to the passenger, alongside the instant digital video link.',
   },
 ];
 
@@ -65,11 +65,11 @@ export default function AirlinesPage() {
         <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:py-24">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.27em] text-[#8A6528]">Personal baggage recovery for airlines</p>
-            <h1 className="mt-5 max-w-[680px] font-serif text-[43px] leading-[1.02] tracking-[-0.035em] sm:text-[58px] lg:text-[65px]">
+            <h1 data-editorial="headline" className="mt-5 max-w-[680px] font-serif text-[43px] leading-[1.02] tracking-[-0.035em] sm:text-[58px] lg:text-[65px]">
               Turn 24-hour delayed baggage into a personal human recovery.
             </h1>
-            <p className="mt-7 max-w-[520px] text-[16px] leading-[1.8] text-[#22323A]/75 sm:text-[18px]">
-              Replace cold automated PIR tracking emails with a 15-second personalized recovery video, delivered by SMS or email the moment a bag is located. The physical UNIKMO recovery card can be included with the delivered baggage or mailed directly to the passenger&apos;s home address.
+            <p data-editorial="subhead" className="mt-7 max-w-[520px] text-[16px] leading-[1.8] text-[#22323A]/75 sm:text-[18px]">
+              Send a 15-second video by SMS or email when the bag is found. The card travels with the baggage or by mail.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-5">
               <a href="#enquiry" className="inline-flex min-h-[50px] items-center justify-center rounded-md bg-[#22323A] px-7 text-[13px] font-semibold text-white hover:bg-[#34464F]">Request the 30-day single-hub pilot</a>
@@ -89,9 +89,9 @@ export default function AirlinesPage() {
         <section className="border-y border-[#22323A]/10 bg-[#22323A] px-5 py-8 text-[#FCF9F4] sm:px-8">
           <div className="mx-auto grid max-w-[1180px] gap-6 sm:grid-cols-3 sm:gap-10">
             {[
-              ['15-second recovery video', 'A personal message that greets the passenger by first name.'],
-              ['SMS/email delivery', 'Sent the moment a bag is located, with status and delivery window.'],
-              ['Physical QR card', 'Included with the delivered baggage or mailed directly to the passenger\'s home address.'],
+              ['15-second recovery video', 'Greets the passenger by first name.'],
+              ['SMS or email', 'Sent when the bag is located, with the delivery window.'],
+              ['Physical QR card', 'Travels with the bag or goes to the home address.'],
             ].map(([t, copy]) => <div key={t}><p className="font-serif text-[25px] leading-tight">{t}</p><p className="mt-2 text-[13px] leading-relaxed text-[#FCF9F4]/75">{copy}</p></div>)}
           </div>
         </section>
@@ -114,8 +114,8 @@ export default function AirlinesPage() {
         <section id="pilot" className="scroll-mt-24 px-5 py-16 sm:px-8 lg:py-24">
           <div className="mx-auto max-w-[960px] rounded-2xl border border-[#22323A]/10 bg-white/45 p-8 text-center sm:p-12">
             <p className="text-[11px] font-semibold uppercase tracking-[.27em] text-[#8A6528]">Pilot offer</p>
-            <h2 className="mx-auto mt-4 max-w-[800px] font-serif text-[34px] leading-[1.08] sm:text-[46px]">30-Day Single-Hub Pilot — Test on one arrival hub this month with pre-provisioned digital recovery links and physical QR recovery cards.</h2>
-            <p className="mx-auto mt-5 max-w-[680px] text-[15px] leading-[1.8] text-[#22323A]/75">The 100-card A6 pilot ships with UNIKMO’s standardized luxury navy-and-gold foil layout, personalized with the partner’s name or domain. Custom property or fleet illustrations, bespoke crests, or custom card stocks carry an additional design and print setup fee and require a 500-card minimum order.</p>
+            <h2 className="mx-auto mt-4 max-w-[800px] font-serif text-[34px] leading-[1.08] sm:text-[46px]">Test one arrival hub for 30 days.</h2>
+            <p className="mx-auto mt-5 max-w-[680px] text-[15px] leading-[1.8] text-[#22323A]/75">The 100-card pilot uses the standardized luxury navy-and-gold foil layout, with the partner name or domain. Custom art or card stock adds a setup fee and needs a 500-card minimum order.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <a href="#enquiry" className="inline-flex min-h-[50px] items-center rounded-md bg-[#22323A] px-7 text-[13px] font-semibold text-white hover:bg-[#34464F]">Enquire about the pilot</a>
             </div>
@@ -127,7 +127,7 @@ export default function AirlinesPage() {
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[.26em] text-[#8A6528]">Direct pilot enquiry</p>
               <h2 className="mt-4 font-serif text-[38px] leading-tight sm:text-[48px]">Start your single-hub pilot.</h2>
-              <p className="mt-4 max-w-[420px] text-[14px] leading-relaxed text-[#22323A]/75">Share your airline and arrival hub, and our team will follow up with the pilot setup.</p>
+              <p className="mt-4 max-w-[420px] text-[14px] leading-relaxed text-[#22323A]/75">Send the airline and hub. We follow up with setup.</p>
             </div>
             <AirlinePilotForm />
           </div>

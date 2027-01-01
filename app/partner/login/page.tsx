@@ -42,9 +42,9 @@ function PartnerLoginForm() {
   return (
     <main className="mx-auto flex min-h-screen max-w-md flex-col justify-center px-6">
       <p className="text-xs uppercase tracking-[.3em] text-[#B38846]">UNIKMO</p>
-      <h1 className="mt-4 font-serif text-4xl">Partner portal</h1>
-      <p className="mt-3 text-sm text-[#22323A]/70">
-        Use the magic link issued by UNIKMO. This page is private and is not indexed.
+      <h1 data-editorial="headline" className="mt-4 font-serif text-4xl">Partner portal</h1>
+      <p data-editorial="subhead" className="mt-3 text-sm text-[#22323A]/70">
+        Open the magic link issued for this account.
       </p>
       <form onSubmit={onSubmit} className="mt-8 space-y-4">
         <label className="block text-sm">

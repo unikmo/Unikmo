@@ -27,7 +27,7 @@ export default function LegalNoticePage() {
   return (
     <LegalPageShell
       title="Legal Notice"
-      intro={`UNIKMO is a product of ${COMPANY.legalName}, an Estonian private limited company. This page also serves as the imprint (Impressum) for visitors in the EU/EEA.`}
+      intro="Company details and the EU imprint for this site."
     >
       <LegalSection heading="Company information">
         <dl className="divide-y divide-[#22323A]/[0.08] border-y border-[#22323A]/[0.08]">

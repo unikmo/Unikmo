@@ -51,12 +51,14 @@ STRIPE_WEBHOOK_SECRET=whsec_replace_me
 BASE_URL=https://yourdomain.com
 JWT_SECRET=your_jwt_secret
 
-# SMTP (Nodemailer)
-SMTP_HOST=smtp.example.com
-SMTP_PORT=587
+# SMTP (see docs/email.md)
+SMTP_HOST=mail.unikmo.com
+SMTP_PORT=465
+SMTP_SECURE=true
 SMTP_USER=your_smtp_user
 SMTP_PASS=your_smtp_password
-SMTP_FROM=noreply@yourdomain.com
+MAIL_FROM="UNIKMO <noreply@unikmo.com>"
+ADMIN_NOTIFY_EMAIL=alerts@example.com
 
 # Admin Seed
 ADMIN_EMAIL=admin@example.com

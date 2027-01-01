@@ -32,6 +32,7 @@ export type PartnerRecord = {
   contactEmail: string;
   contactPhone: string;
   digitalCredits: number;
+  emailVerifiedAt: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -87,6 +88,7 @@ function mapPartner(row: Record<string, unknown>): PartnerRecord {
     contactEmail: asString(row.contact_email),
     contactPhone: asString(row.contact_phone),
     digitalCredits: asNumber(row.digital_credits),
+    emailVerifiedAt: row.email_verified_at == null || row.email_verified_at === '' ? null : asString(row.email_verified_at),
     createdAt: asString(row.created_at),
     updatedAt: asString(row.updated_at),
   };
@@ -274,7 +276,7 @@ export function revokeMagicLinks(partnerId: string): void {
   db.prepare('DELETE FROM partner_sessions WHERE partner_id = ?').run(partnerId);
 }
 
-export function consumeMagicLink(token: string): { partner: PartnerRecord; sessionToken: string; expiresAt: string } {
+export function consumeMagicLink(token: string): { partner: PartnerRecord; sessionToken: string; expiresAt: string; firstVerification: boolean } {
   if (!token || token.length < 16) throw new PartnerAuthError('Invalid or expired login link');
   const tokenHash = hashSecret(token);
   const db = getPartnerDb();
@@ -290,6 +292,7 @@ export function consumeMagicLink(token: string): { partner: PartnerRecord; sessi
 
   const partner = getPartner(asString(row.partner_id));
   if (!partner) throw new PartnerAuthError('Invalid or expired login link');
+  const firstVerification = !partner.emailVerifiedAt;
 
   const sessionToken = generateAuthToken();
   const ts = nowIso();
@@ -297,12 +300,21 @@ export function consumeMagicLink(token: string): { partner: PartnerRecord; sessi
   withTransaction((tx) => {
     tx.prepare('UPDATE partner_login_tokens SET used_at = ? WHERE id = ?').run(ts, asString(row.id));
     tx.prepare(
+      `UPDATE partners SET email_verified_at = COALESCE(email_verified_at, ?), updated_at = ? WHERE id = ?`,
+    ).run(ts, ts, partner.id);
+    tx.prepare(
       `INSERT INTO partner_sessions (id, partner_id, token_hash, expires_at, created_at)
        VALUES (?, ?, ?, ?, ?)`,
     ).run(newId(), partner.id, hashSecret(sessionToken), expiresAt, ts);
   });
 
-  return { partner, sessionToken, expiresAt };
+  return { partner: getPartner(partner.id)!, sessionToken, expiresAt, firstVerification };
+}
+
+export function assertPartnerVerified(partner: PartnerRecord): void {
+  if (!partner.emailVerifiedAt) {
+    throw new PartnerAuthError('Open your magic link to verify this account');
+  }
 }
 
 export function getPartnerBySession(sessionToken: string | undefined | null): PartnerRecord | null {

@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { PARTNER_SESSION_COOKIE, partnerCookieOptions } from '@/lib/partner-auth';
 import { assertSameOrigin, checkRateLimit, clientIp, errorResponse, json } from '@/lib/partner-http';
 import { consumeMagicLink } from '@/lib/partner-store';
+import { notifyAdmin } from '@/lib/mailer';
 import { PartnerRateLimitError } from '@/lib/partner-validate';
 
 export const runtime = 'nodejs';
@@ -16,6 +17,19 @@ export async function POST(request: NextRequest) {
     const body = (await request.json().catch(() => null)) as Record<string, unknown> | null;
     const token = typeof body?.token === 'string' ? body.token.trim() : '';
     const result = consumeMagicLink(token);
+    if (result.firstVerification) {
+      notifyAdmin({
+        eventType: 'PartnerActivated',
+        userName: result.partner.contactName || result.partner.name,
+        userEmail: result.partner.contactEmail || 'unknown',
+        details: {
+          Partner: result.partner.name,
+          Type: result.partner.type,
+          'Partner id': result.partner.id,
+        },
+        actionTaken: 'Magic link accepted, partner marked verified, and a portal session started.',
+      });
+    }
     const response = json({
       partner: {
         id: result.partner.id,

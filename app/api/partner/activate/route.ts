@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { partnerFromRequest } from '@/lib/partner-auth';
+import { verifiedPartnerFromRequest } from '@/lib/partner-auth';
 import { assertSameOrigin, checkRateLimit, clientIp, errorResponse, json } from '@/lib/partner-http';
 import { activatePhysicalCard } from '@/lib/partner-store';
 import { PartnerRateLimitError } from '@/lib/partner-validate';
@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 export async function POST(request: NextRequest) {
   try {
     assertSameOrigin(request);
-    const partner = partnerFromRequest(request);
+    const partner = verifiedPartnerFromRequest(request);
     if (!checkRateLimit(`partner-activate:${partner.id}:${clientIp(request)}`, 20, 60_000)) {
       throw new PartnerRateLimitError();
     }

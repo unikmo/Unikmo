@@ -164,7 +164,7 @@ export default function AdminPartnersPage() {
       <div>
         <h1 className="font-serif text-4xl text-[#2D2926]">Partner accounts</h1>
         <p className="mt-2 text-sm text-[#2D2926]/70">
-          Create hotel or airline partners, issue magic-link access, and assign digital credits or pre-printed card batches.
+          Create partners, issue magic links, and assign credits or card batches.
         </p>
       </div>
 

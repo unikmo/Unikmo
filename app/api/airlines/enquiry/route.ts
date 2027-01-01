@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { insertAirlineEnquiry } from '@/lib/airline-enquiries-db';
+import { notifyAdmin } from '@/lib/mailer';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -51,6 +52,19 @@ export async function POST(request: NextRequest) {
 
   try {
     const id = insertAirlineEnquiry({ name, airline, role, email, hub, message });
+    notifyAdmin({
+      eventType: 'AirlineEnquiry',
+      userName: name,
+      userEmail: email,
+      details: {
+        Airline: airline,
+        Role: role || 'Not given',
+        Hub: hub,
+        Message: message || 'None',
+        'Enquiry id': String(id),
+      },
+      actionTaken: 'Saved the airline pilot enquiry and queued an admin alert.',
+    });
     return NextResponse.json({ success: true, id });
   } catch (error) {
     console.error('UNIKMO airline enquiry store failed', error instanceof Error ? error.message : 'unknown');
