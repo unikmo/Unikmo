@@ -50,7 +50,7 @@ export default function AirlineEnquiriesAdminPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-serif text-4xl">Airline pilot enquiries</h1>
-          <p className="mt-2 text-sm text-[#6c7275]">Submissions from the /airlines direct pilot enquiry form.</p>
+          <p className="mt-2 text-sm text-[#6c7275]">Pilot requests from the airlines form.</p>
         </div>
         {newCount > 0 && (
           <span role="status" className="rounded-full bg-[#7A1F1F] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-white">

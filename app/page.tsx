@@ -26,16 +26,16 @@ export const metadata: Metadata = {
 };
 
 const moments = [
-  { label: '01 / Grab any card', title: 'No room-by-room preparation.', copy: 'Take a hotel-branded card from your property’s stock. Cards are designed to be assigned only when your team prepares the welcome.' },
-  { label: '02 / Scan & speak', title: 'A personal greeting, not a production.', copy: 'Our planned concierge workflow pairs a short personal introduction with a reusable property welcome, or allows a standalone recording.' },
-  { label: '03 / Place on the pillow', title: 'A warm welcome that travels home.', copy: 'The guest scans the card in their browser. The pilot will validate the private playback and save-to-device experience, including returning to the card after checkout.' },
+  { label: '01 / Take a card', title: 'Use stock on hand.', copy: 'Assign a branded card when the welcome is prepared.' },
+  { label: '02 / Record', title: 'Keep the greeting short.', copy: 'Pair a personal line with a reusable property welcome.' },
+  { label: '03 / Place it', title: 'Leave it in the room.', copy: 'The guest scans the card in the phone browser.' },
 ];
 
 const privacy = [
-  { title: 'Three-year private archive', copy: 'Our proposed hotel pilot includes three years of private hosting from check-in, subject to validated storage, backup and retrieval terms.' },
-  { title: 'Save to your device', copy: 'The plan includes guest-controlled downloads of their media. We will test iOS and Android playback and saving before offering it to guests.' },
-  { title: 'Guest-controlled privacy', copy: 'Standard property welcomes and private guest memories will have separate access rules. Private content will be protected, with expiry, export and deletion controls.' },
-  { title: 'No mandatory PMS integration', copy: 'The pilot is designed for a browser-based concierge workflow with a secure property session. Tisonik remains available for the in-stay experience.' },
+  { title: 'Three-year private archive', copy: 'Pilot hosting runs three years from check-in, once storage terms are confirmed.' },
+  { title: 'Save to your device', copy: 'Guests can download their media after playback is validated.' },
+  { title: 'Guest-controlled privacy', copy: 'Property welcomes and private memories use separate access rules.' },
+  { title: 'Browser workflow', copy: 'Staff use a secure property session. No PMS link is required.' },
 ];
 
 export default function HomePage() {
@@ -62,12 +62,11 @@ export default function HomePage() {
         <section className="mx-auto grid max-w-[1240px] items-center gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:py-24">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.27em] text-[#8A6528]">Bespoke VIP welcome cards for luxury hospitality</p>
-            <h1 className="mt-5 max-w-[680px] font-serif text-[43px] leading-[1.02] tracking-[-0.035em] sm:text-[58px] lg:text-[65px]">
-              Turn every VIP check-in into<br />
-              <span className="text-[#8A6528]">a memory they replay at home.</span>
+            <h1 data-editorial="headline" className="mt-5 max-w-[680px] font-serif text-[43px] leading-[1.02] tracking-[-0.035em] sm:text-[58px] lg:text-[65px]">
+              Turn every VIP check-in into a lasting memory.
             </h1>
-            <p className="mt-7 max-w-[520px] text-[16px] leading-[1.8] text-[#22323A]/75 sm:text-[18px]">
-              Replace the printed welcome note with a hotel-branded keepsake card and a short, personal video or voice greeting from your team. No guest app. No mandatory PMS integration.
+            <p data-editorial="subhead" className="mt-7 max-w-[520px] text-[16px] leading-[1.8] text-[#22323A]/75 sm:text-[18px]">
+              A hotel-branded card carries a short video or voice greeting. Guests need no app and no PMS integration.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-5">
               <a href="#pilot" className="inline-flex min-h-[50px] items-center justify-center rounded-md bg-[#22323A] px-7 text-[13px] font-semibold text-white hover:bg-[#34464F]">Explore the $850 / 100-card pilot</a>
@@ -87,9 +86,9 @@ export default function HomePage() {
         <section className="border-y border-[#22323A]/10 bg-[#22323A] px-5 py-8 text-[#FCF9F4] sm:px-8">
           <div className="mx-auto grid max-w-[1180px] gap-6 sm:grid-cols-3 sm:gap-10">
             {[
-              ['15-second personal greeting', 'A short message can make a VIP arrival feel exceptional.'],
-              ['No guest app', 'A card and the phone’s browser are all the guest needs for the welcome.'],
-              ['Three-year archive', 'Planned for the VIP pilot, with private playback and guest-controlled downloads.'],
+              ['15-second greeting', 'A short message for the arrival.'],
+              ['Browser playback', 'The card opens on the guest phone.'],
+              ['Private archive', 'Playback and downloads stay with the guest.'],
             ].map(([title, copy]) => <div key={title}><p className="font-serif text-[25px] leading-tight">{title}</p><p className="mt-2 text-[13px] leading-relaxed text-[#FCF9F4]/75">{copy}</p></div>)}
           </div>
         </section>
@@ -98,7 +97,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-[1180px]">
             <p className="text-[11px] font-semibold uppercase tracking-[.26em] text-[#8A6528]">Built for busy concierge and housekeeping teams</p>
             <h2 className="mt-3 max-w-[700px] font-serif text-[42px] leading-tight tracking-tight sm:text-[54px]">From blank card to pillow drop.</h2>
-            <p className="mt-3 max-w-[660px] text-[14px] leading-relaxed text-[#22323A]/70">The pilot targets a simple scan, record and place workflow, with a reusable general manager welcome to minimize staff time.</p>
+            <p className="mt-3 max-w-[660px] text-[14px] leading-relaxed text-[#22323A]/70">Scan, record, and place. A reusable welcome keeps staff time short.</p>
             <div className="mt-8 grid gap-5 md:grid-cols-3">
               {moments.map((moment) => (
                 <article key={moment.label} className="border-t border-[#8A6528]/35 bg-white/40 px-6 py-7">
@@ -119,10 +118,10 @@ export default function HomePage() {
             </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {[
-                ['VIP & returning guests', 'Recognise their loyalty with a welcome that feels genuinely personal.'],
-                ['Honeymoons & anniversaries', 'Recognise the occasion in the room and create something to take home.'],
-                ['Departure memory keys', 'Pilot a farewell keepsake with guest-approved photos or clips from a private dinner, spa visit or excursion.'],
-                ['Boutique & resort stays', 'Give your independent property its own distinctive arrival ritual.'],
+                ['VIP and returning guests', 'Mark loyalty with a personal welcome.'],
+                ['Honeymoons and anniversaries', 'Name the occasion and leave a keepsake.'],
+                ['Departure memory keys', 'Add guest-approved photos or clips from the stay.'],
+                ['Boutique and resort stays', 'Give the property its own arrival ritual.'],
               ].map(([title, copy]) => <article key={title} className="rounded-md bg-[#FCF9F4] p-5"><h3 className="font-serif text-[24px]">{title}</h3><p className="mt-2 text-[14px] leading-relaxed text-[#22323A]/70">{copy}</p></article>)}
             </div>
           </div>
@@ -132,7 +131,7 @@ export default function HomePage() {
           <div className="mx-auto max-w-[1180px]">
             <p className="text-[11px] font-semibold uppercase tracking-[.26em] text-[#8A6528]">Guest experience &amp; privacy</p>
             <h2 className="mt-3 font-serif text-[40px] leading-tight tracking-tight sm:text-[52px]">A keepsake built to last.</h2>
-            <p className="mt-3 max-w-[710px] text-[15px] leading-relaxed text-[#22323A]/75">The following capabilities are the scope of the proposed hospitality pilot. We demonstrate and confirm each before accepting a pilot order.</p>
+            <p className="mt-3 max-w-[710px] text-[15px] leading-relaxed text-[#22323A]/75">Each pilot capability is confirmed before an order is accepted.</p>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {privacy.map(item => <article key={item.title} className="border-t border-[#8A6528]/35 py-5"><h3 className="font-serif text-[25px] leading-tight">{item.title}</h3><p className="mt-3 text-[14px] leading-relaxed text-[#22323A]/72">{item.copy}</p></article>)}
             </div>
@@ -143,8 +142,8 @@ export default function HomePage() {
           <div className="mx-auto max-w-[960px] rounded-2xl border border-[#22323A]/10 bg-white/45 p-8 text-center sm:p-12">
             <p className="text-[11px] font-semibold uppercase tracking-[.27em] text-[#8A6528]">The VIP hospitality pilot box</p>
             <h2 className="mx-auto mt-4 max-w-[750px] font-serif text-[39px] leading-[1.04] sm:text-[52px]">100 branded cards. $850.</h2>
-            <p className="mx-auto mt-5 max-w-[640px] text-[16px] leading-[1.8] text-[#22323A]/75">One-time proposed pilot price: $8.50 per VIP arrival. The package is designed to include custom-branded cards, concierge setup, a reusable property welcome and three-year private media hosting. Artwork, card stock, shipping, capabilities and hosting terms are confirmed in the pilot agreement before any payment.</p>
-            <p className="mx-auto mt-4 max-w-[640px] text-[15px] leading-[1.8] text-[#22323A]/75">The 100-card A6 pilot ships with UNIKMO’s standardized luxury navy-and-gold foil layout, personalized with the partner’s name or domain. Custom property or fleet illustrations, bespoke crests, or custom card stocks carry an additional design and print setup fee and require a 500-card minimum order.</p>
+            <p className="mx-auto mt-5 max-w-[640px] text-[16px] leading-[1.8] text-[#22323A]/75">Proposed price: $8.50 per arrival. Cards, setup, a reusable welcome, and hosting are confirmed in the pilot agreement before payment.</p>
+            <p className="mx-auto mt-4 max-w-[640px] text-[15px] leading-[1.8] text-[#22323A]/75">The 100-card pilot uses the standardized luxury navy-and-gold foil layout, with the partner name or domain. Custom art or card stock adds a setup fee and needs a 500-card minimum order.</p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <Link href="/contact" className="inline-flex min-h-[50px] items-center rounded-md bg-[#22323A] px-7 text-[13px] font-semibold text-white hover:bg-[#34464F]">Enquire about the 100-card pilot</Link>
               <Link href="/contact" className="inline-flex min-h-[50px] items-center rounded-md border border-[#22323A]/25 px-7 text-[13px] font-semibold">Request a sample card</Link>
@@ -155,7 +154,7 @@ export default function HomePage() {
 
         <section className="border-t border-[#22323A]/10 bg-[#F4EDE3] px-5 py-12 sm:px-8">
           <div className="mx-auto flex max-w-[1180px] flex-col items-start gap-4 md:flex-row md:items-center md:justify-between">
-            <div><p className="text-[11px] font-semibold uppercase tracking-[.2em] text-[#8A6528]">The experience during the stay</p><h2 className="mt-2 font-serif text-[30px] leading-tight">UNIKMO + Tisonik</h2><p className="mt-2 max-w-[650px] text-[14px] leading-relaxed text-[#22323A]/75">Discover Tisonik for real-time service recovery, staff recognition and relevant offers during a guest’s stay.</p></div>
+            <div><p className="text-[11px] font-semibold uppercase tracking-[.2em] text-[#8A6528]">During the stay</p><h2 className="mt-2 font-serif text-[30px] leading-tight">UNIKMO + Tisonik</h2><p className="mt-2 max-w-[650px] text-[14px] leading-relaxed text-[#22323A]/75">Tisonik covers service recovery and offers while the guest is on property.</p></div>
             <a href={TISONIK_HOTELS_URL} className="inline-flex min-h-[44px] shrink-0 items-center text-[13px] font-semibold underline decoration-[#8A6528]/70 underline-offset-4">Explore Tisonik for hotels →</a>
           </div>
         </section>

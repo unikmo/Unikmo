@@ -13,7 +13,7 @@ export default function ContactPage() {
     <LegalPageShell
       eyebrow="Get in touch"
       title="Contact"
-      intro="Contact us about your hotel’s guest experience, an existing order or memory, a lost access code, or a privacy request."
+      intro="Ask about a hotel pilot, an existing card, a lost code, or a privacy request."
     >
       <ContactForm />
 

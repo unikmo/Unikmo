@@ -31,7 +31,7 @@ export default function ContactForm() {
       setEmail('');
       setMessage('');
     } catch {
-      setError('Message could not be delivered. Please try again later.');
+      setError('Could not save your message. Please try again.');
       setStatus('error');
     }
   }

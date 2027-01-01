@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS partners (
   contact_email TEXT NOT NULL DEFAULT '',
   contact_phone TEXT NOT NULL DEFAULT '',
   digital_credits INTEGER NOT NULL DEFAULT 0 CHECK (digital_credits >= 0),
+  email_verified_at TEXT,
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 );
@@ -119,9 +120,27 @@ export function getPartnerDb(): DatabaseSync {
   db.exec('PRAGMA foreign_keys = ON;');
   db.exec('PRAGMA busy_timeout = 5000;');
   db.exec(SCHEMA);
+  migratePartnerSchema(db);
   state.db = db;
   state.path = path;
   return db;
+}
+
+function migratePartnerSchema(db: DatabaseSync): void {
+  const columns = db.prepare('PRAGMA table_info(partners)').all() as Array<{ name?: string }>;
+  if (!columns.some((column) => column.name === 'email_verified_at')) {
+    db.exec('ALTER TABLE partners ADD COLUMN email_verified_at TEXT');
+  }
+  // Partners who already used a magic link or still hold a session were verified before this gate.
+  db.exec(`
+    UPDATE partners
+    SET email_verified_at = COALESCE(email_verified_at, updated_at)
+    WHERE email_verified_at IS NULL
+      AND (
+        id IN (SELECT partner_id FROM partner_login_tokens WHERE used_at IS NOT NULL)
+        OR id IN (SELECT partner_id FROM partner_sessions)
+      )
+  `);
 }
 
 export function closePartnerDb(): void {

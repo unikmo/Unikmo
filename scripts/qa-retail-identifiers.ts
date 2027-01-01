@@ -28,11 +28,11 @@ const singleDigital = buildMomentCodesEmailHtml({
   baseUrl: 'https://unikmo.com',
   deliveryType: 'digital',
 });
-assert.equal(MOMENT_CODES_EMAIL_SUBJECT, 'Your UNIKMO keepsake is ready to fill with memories');
-assert.match(singleDigital.html, /Something meaningful starts here\./);
-assert.match(singleDigital.html, /Your Moment Key is ready — now comes the best part/);
-assert.match(singleDigital.html, /share it digitally whenever you&#39;re ready to give it/);
-assert.match(singleDigital.text, /1\. Make it theirs\./);
+assert.equal(MOMENT_CODES_EMAIL_SUBJECT, 'Your UNIKMO Moment Key is ready');
+assert.match(singleDigital.html, /Your Moment Key is ready\./);
+assert.match(singleDigital.html, /Add the photos, video, or note, then share the key/);
+assert.match(singleDigital.html, /Personalize the key now and share it digitally when ready/);
+assert.match(singleDigital.text, /1\. Personalize\./);
 assert.match(singleDigital.html, /upload\?code=VRFJ-VRUM/);
 assert.doesNotMatch(singleDigital.html, /UNIKMO-XXXX/);
 
@@ -42,11 +42,11 @@ const pluralPhysical = buildMomentCodesEmailHtml({
   baseUrl: 'https://unikmo.com',
   deliveryType: 'physical',
 });
-assert.match(pluralPhysical.html, /Your Moment Keys are ready — now comes the best part/);
-assert.match(pluralPhysical.html, /Open the Personalize link next to each key/);
+assert.match(pluralPhysical.html, /Your Moment Keys are ready/);
+assert.match(pluralPhysical.html, /Open the link next to each key/);
 assert.match(
   pluralPhysical.text,
-  /Your Moment Keys are ready to personalize right now, and your physical keepsake cards are on their way separately\./,
+  /Personalize the keys now\. The physical cards ship separately\./,
 );
 const barcodes = new Set<string>();
 for (let i = 0; i < 10000; i++) {

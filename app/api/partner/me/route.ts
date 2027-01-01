@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { partnerFromRequest } from '@/lib/partner-auth';
+import { verifiedPartnerFromRequest } from '@/lib/partner-auth';
 import { errorResponse, json } from '@/lib/partner-http';
 import { listPartnerCards } from '@/lib/partner-store';
 
@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
   try {
-    const partner = partnerFromRequest(request);
+    const partner = verifiedPartnerFromRequest(request);
     const cards = listPartnerCards(partner.id);
     return json({
       partner: {

@@ -524,10 +524,10 @@ function UnlockPageContent() {
               <p className="font-serif text-[12px] sm:text-[12px] text-[#2D2926]/70 uppercase tracking-wide">
                 Unlock Your Moment
               </p>
-              <h1 className="font-serif text-2xl sm:text-4xl text-[#2D2926] mt-2">
-                A private memory is waiting for you
+              <h1 data-editorial="headline" className="font-serif text-2xl sm:text-4xl text-[#2D2926] mt-2">
+                A private memory is waiting
               </h1>
-              <p className="text-sm sm:text-base text-[#2D2926]/65 mt-3 max-w-2xl mx-auto">
+              <p data-editorial="subhead" className="text-sm sm:text-base text-[#2D2926]/65 mt-3 max-w-2xl mx-auto">
                 Enter your Moment Key to unlock it.
               </p>
             </div>

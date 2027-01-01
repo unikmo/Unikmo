@@ -36,10 +36,10 @@ export default async function CheckoutSuccessPage({ searchParams }: { searchPara
       <div className="w-full max-w-xl rounded-3xl border border-[#E3DAD0] bg-white p-8 text-center shadow-sm sm:p-12">
         <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-50 text-2xl text-emerald-700" aria-hidden="true">✓</div>
         <p className="mt-6 text-xs font-medium uppercase tracking-[0.2em] text-[#8A6A30]">Payment received</p>
-        <h1 className="mt-3 font-serif text-4xl text-[#2D2926]">Your moment is ready to begin.</h1>
-        <p className="mx-auto mt-4 max-w-md text-sm leading-6 text-[#2D2926]/75">
-          We received {order.amount}. We are confirming your order and will email your Moment Code and next steps
-          {order.email ? <> to {order.email}</> : null}. This normally takes less than a minute.
+        <h1 data-editorial="headline" className="mt-3 font-serif text-4xl text-[#2D2926]">Your moment is ready to begin.</h1>
+        <p data-editorial="subhead" className="mx-auto mt-4 max-w-md text-sm leading-6 text-[#2D2926]/75">
+          Payment of {order.amount} is confirmed. Your Moment Key arrives by email shortly
+          {order.email ? <> at {order.email}</> : null}.
         </p>
         <Link href="/" className="mt-8 inline-flex min-h-[44px] items-center rounded-full bg-[#2D2926] px-7 py-3 text-sm font-medium text-[#FDF9F5]">Return to UNIKMO</Link>
       </div>
